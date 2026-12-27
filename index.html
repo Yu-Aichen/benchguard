@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchGuard — pre-flight check + anomaly early warning for student workbenches</title>
+<meta name="description" content="Free offline early-warning page for student workbenches: pre-flight checklist plus explainable anomaly detection over simulated temperature, vibration and current, with hard guardrails.">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#0f172a; --panel:#ffffff; --ink:#14213d; --muted:#54657c;
+    --ready:#15803d; --ready-bg:#dcfce7;
+    --warn:#b45309;  --warn-bg:#fef3c7;
+    --stop:#b91c1c;  --stop-bg:#fee2e2;
+    --accent:#2563eb; --line:#dbe3ee; --chip:#eef2ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:linear-gradient(180deg,var(--bg) 0,#1e293b 220px,#e8edf5 220px);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 14px 48px}
+  header{color:#fff;padding:6px 2px 18px}
+  header h1{margin:0;font-size:2rem;letter-spacing:.2px}
+  header p{margin:6px 0 0;color:#cbd5e1;max-width:44rem;line-height:1.45}
+  .badge{display:inline-block;background:#f59e0b;color:#1c1005;font-weight:700;font-size:.72rem;
+         padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.04em}
+  .guide{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .guide span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+              padding:6px 10px;border-radius:999px;font-size:.85rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+  .card h2{margin:0 0 10px;font-size:1.05rem}
+  .scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .packbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .packbar select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:9px;background:#f8fafc;max-width:100%}
+  .scenario{text-align:left;border:2px solid var(--line);background:#f8fafc;border-radius:12px;
+            padding:12px;cursor:pointer;font:inherit;color:inherit}
+  .scenario strong{display:block;margin-bottom:4px}
+  .scenario small{color:var(--muted);line-height:1.4;display:block}
+  .scenario.active{border-color:var(--accent);background:var(--chip)}
+  .verdict{border-radius:14px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .verdict.ready{background:var(--ready-bg)} .verdict.warning{background:var(--warn-bg)} .verdict.stop{background:var(--stop-bg)}
+  .verdict .word{font-size:2rem;font-weight:800;line-height:1}
+  .verdict.ready .word{color:var(--ready)} .verdict.warning .word{color:var(--warn)} .verdict.stop .word{color:var(--stop)}
+  .verdict .why{flex:1 1 260px;line-height:1.45}
+  .scorebox{flex:1 1 240px}
+  .scorebox .num{font-size:1.6rem;font-weight:800}
+  .bar{position:relative;height:16px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.15);border-radius:999px;margin-top:6px}
+  .bar .fill{height:100%;border-radius:999px;background:var(--accent);width:0%;transition:width .25s}
+  .bar .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#334155}
+  .barlabels{display:flex;justify-content:space-between;font-size:.72rem;color:#334155;margin-top:3px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button.btn{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 14px;
+             font:inherit;font-weight:600;cursor:pointer}
+  button.btn.secondary{background:#e2e8f0;color:var(--ink)}
+  input[type=range]{flex:1 1 180px}
+  .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+  .grid .card{margin:0}
+  label.check{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:9px;cursor:pointer;line-height:1.35}
+  label.check:hover{background:#f1f5f9}
+  label.check input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+  .crit{color:var(--stop);font-weight:700;font-size:.72rem;letter-spacing:.04em}
+  .sensors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sensor{border:1px solid var(--line);border-radius:12px;padding:10px;background:#f8fafc}
+  .sensor .name{font-size:.8rem;color:var(--muted);font-weight:600}
+  .sensor .val{font-size:1.35rem;font-weight:800;margin:2px 0}
+  .sensor .sub{font-size:.75rem;color:var(--muted);line-height:1.4}
+  .sensor canvas{width:100%;height:44px;display:block;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+  .log{background:#0f172a;color:#dbeafe;border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;
+       font-size:.8rem;line-height:1.55;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .muted{color:var(--muted);line-height:1.5}
+  details summary{cursor:pointer;font-weight:700}
+  details p,details li{line-height:1.55}
+  footer{color:var(--muted);font-size:.85rem;line-height:1.55;padding:0 4px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tablewrap{overflow-x:auto}
+  @media (prefers-reduced-motion: reduce){ .bar .fill{transition:none} }
+  @media (max-width:720px){
+    .scenarios,.grid,.sensors{grid-template-columns:1fr}
+    header h1{font-size:1.6rem}
+    .verdict .word{font-size:1.7rem}
+    table{font-size:.82rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>BenchGuard<span class="badge">SIMULATED DATA</span></h1>
+    <p>A free, offline early-warning page for student workbenches — 3D printers, soldering
+       stations, desktop robots. A pre-flight checklist plus a lightweight anomaly model
+       watch temperature, vibration and current, explain every verdict, and hard guardrails
+       can force a Stop verdict even when the model is calm.</p>
+    <div class="guide">
+      <span>1 · Pick a scenario</span><span>2 · Watch the verdict change</span>
+      <span>3 · Read the reasons, export the log</span>
+    </div>
+  </header>
+
+  <section class="card" aria-label="Preset scenarios">
+    <h2>Try a scenario <span class="muted">(simulated sensor streams, fixed seed — same result every run)</span></h2>
+    <div class="scenarios">
+      <button class="scenario" id="sc-normal" type="button" aria-pressed="false">
+        <strong>✅ Normal session</strong>
+        <small>Checklist complete, sensors stay near baseline. Expect: <b>Ready</b>, low score.</small>
+      </button>
+      <button class="scenario" id="sc-overheating" type="button" aria-pressed="false">
+        <strong>🌡️ Overheating ramp</strong>
+        <small>Temperature climbs steadily. The model warns <b>before</b> the 85&nbsp;°C guardrail forces a stop.</small>
+      </button>
+      <button class="scenario" id="sc-vibration" type="button" aria-pressed="false">
+        <strong>📳 Vibration spike, item unsecured</strong>
+        <small>Score stays only moderate — but a critical checklist item is unchecked, so the guardrail blocks the start.</small>
+      </button>
+      <button class="scenario" id="sc-faultpack" type="button" aria-pressed="false">
+        <strong>🧰 Offline fault pack</strong>
+        <small>12 fault-parameter sets embedded in this file drive the same detector. Pick one below.</small>
+      </button>
+    </div>
+    <div class="packbar">
+      <label for="faultSelect"><b>Fault pack entry</b></label>
+      <select id="faultSelect" aria-label="Fault pack entry"></select>
+      <span class="muted" id="packSource"></span>
+    </div>
+
+    <div class="verdict ready" id="verdictBox" style="margin-top:14px">
+      <span class="sr-only" id="verdictAnnouncer" aria-live="polite"></span>
+      <div class="word" id="verdictWord">Ready</div>
+      <div class="why" id="verdictWhy"></div>
+      <div class="scorebox">
+        <div>Risk score <span class="num" id="scoreNum">0</span><span class="muted"> / 100</span></div>
+        <div class="bar"><div class="fill" id="scoreFill"></div>
+          <div class="mark" style="left:40%"></div><div class="mark" style="left:70%"></div></div>
+        <div class="barlabels"><span>0 · Ready &lt;40</span><span>40 · Warning</span><span>70 · High risk</span><span>100</span></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" type="button">▶ Play</button>
+      <button class="btn secondary" id="stepBtn" type="button">Step +1s</button>
+      <button class="btn secondary" id="endBtn" type="button">Jump to end</button>
+      <button class="btn secondary" id="resetBtn" type="button">Reset</button>
+      <input type="range" id="timeSlider" min="0" max="59" step="1" value="0" aria-label="Simulated time in seconds">
+      <span class="muted" id="timeLabel">t = 0s / 59s</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Pre-flight checklist">
+      <h2>Pre-flight checklist</h2>
+      <p class="muted" style="margin-top:0">Uncheck a <span class="crit">CRITICAL</span> item and the
+         verdict flips to Stop instantly — no sensor reading can override it. Try it.</p>
+      <div id="checklist"></div>
+    </section>
+
+    <section class="card" aria-label="Simulated sensors">
+      <h2>Simulated sensors <span class="muted">(not real hardware)</span></h2>
+      <div class="sensors" id="sensors"></div>
+      <p class="muted" style="margin-bottom:0">Baseline = mean ± std of the first 20 simulated seconds.
+         Each channel is EWMA-smoothed, converted to a z-score against that baseline, and weighted
+         into the 0–100 risk score (temperature 50, vibration 35, current 15).</p>
+    </section>
+  </div>
+
+  <section class="card" aria-label="Why this verdict">
+    <h2>Why this verdict? <span class="muted">(every number shown — no black box)</span></h2>
+    <div id="guardrailLine" class="muted" style="margin-bottom:8px"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Channel</th><th>Now</th><th>Smoothed</th><th>Baseline</th><th>z-score</th><th>Score points</th></tr></thead>
+      <tbody id="reasons"></tbody>
+    </table></div>
+    <p class="muted" style="margin-bottom:0;font-size:.8rem">Score points are rounded to 0.1 per channel, so they may differ from the total by 0.1.</p>
+  </section>
+
+  <section class="card" aria-label="Event log">
+    <h2>Event log</h2>
+    <div class="log" id="log" tabindex="0" role="log" aria-label="Event log"></div>
+    <div class="controls">
+      <button class="btn" id="copyBtn" type="button">Copy log</button>
+      <button class="btn secondary" id="downloadBtn" type="button">Download log (.txt)</button>
+      <span class="muted" id="copyMsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>How it works — model vs. guardrails</summary>
+      <p><b>The model proposes.</b> For each channel we estimate a baseline (mean and standard
+         deviation) from the first 20 simulated seconds, smooth the stream with an EWMA
+         (α = 0.35, so one noisy spike cannot panic the bench), and compute a z-score:
+         how many baseline standard deviations the smoothed value sits from normal.
+         Deviations within |z| ≤ 0.5 count as normal. Beyond that, each channel contributes
+         up to its weight (temperature 50, vibration 35, current 15) via
+         <code>weight × (1 − e<sup>−(|z|−0.5)/3</sup>)</code>, summed into a 0–100 risk score.
+         Only temperature (weight 50) can alone cross into <b>Warning</b> (40–70);
+         vibration (≤35) and current (≤15) cannot reach Warning on their own, and no single
+         channel can reach high risk (&gt;70) — that needs corroboration across channels.
+         Standard-deviation floors (2.5&nbsp;°C, 0.25&nbsp;mm/s, 0.25&nbsp;A) stop an
+         unnaturally quiet baseline from making the model hypersensitive.</p>
+      <p><b>The guardrails dispose.</b> Two hard rules override the model in either direction
+         of disagreement: temperature at or above <b>85&nbsp;°C</b> forces <b>Stop</b>, and any
+         unchecked <b>critical</b> checklist item blocks the start — even if the risk score is
+         moderate. That split is deliberate: statistics are good at noticing drift early,
+         rules are good at enforcing the few limits that must never be negotiated.</p>
+      <p><b>Honest limits.</b> All sensor data here is simulated with a fixed seed for a
+         reproducible demo. BenchGuard is an early-warning aid, not a certified safety
+         device, and it does not replace supervision, ventilation, or your lab's own rules.
+         The baseline is computed from each preset's first 20 seconds, so the opening
+         seconds are a replay with the baseline already known — a real deployment must
+         learn its baseline from a known-good session before trusting verdicts, and latch
+         a Stop until a human acknowledges it.</p>
+      <p><b>Offline fault pack.</b> The fourth scenario is driven by 12 fault-parameter
+         sets (fault type, onset, duration, ramp/peak values, operator note) embedded
+         in this file in a validated text-friendly format
+         (<code>benchguard.fault-pack/1</code>); the numeric stream is synthesized
+         in-page from those parameters, so the page stays offline. The current pack
+         was <b>generated with Adaption Adaptive Data</b> (100-row industrial
+         fault-diagnosis export, dataset <code>industrial_fault_diagnosis</code>;
+         12 fault entries selected and bench-scale mapped — see FAULT-PACK.md).</p>
+    </details>
+  </section>
+
+  <footer>BenchGuard · single offline HTML file — no account, no backend, no network.
+    Sensor streams are simulated. Built for ForgeHacks December 2026, AI for Social Good track.</footer>
+</div>
+
+<script>
+"use strict";
+/* ================= BenchGuard core logic (pure functions) =================
+   Kept free of DOM access so it can be unit-tested headlessly (node).
+   The UI wiring at the bottom only runs in a browser. */
+
+var CHANNELS = [
+  { key:"temp",    label:"Temperature", unit:"°C",   weight:50, stdFloor:2.5,  decimals:1, range:[30,100], guardrail:85 },
+  { key:"vib",     label:"Vibration",   unit:"mm/s", weight:35, stdFloor:0.25, decimals:2, range:[0,4],    guardrail:null },
+  { key:"current", label:"Current",     unit:"A",    weight:15, stdFloor:0.25, decimals:2, range:[0,4],    guardrail:null }
+];
+var BASELINE_POINTS = 20;      // first 20 simulated seconds define "normal"
+var EWMA_ALPHA = 0.35;
+var TEMP_GUARDRAIL_C = 85;
+var WARN_AT = 40, HIGH_AT = 70; // score <40 Ready range, 40-70 Warning, >70 high risk
+var SEED = 20261222;
+
+var CHECKLIST_TEMPLATE = [
+  { id:"estop",    label:"Emergency stop reachable and tested",        critical:true  },
+  { id:"secured",  label:"Workpiece / print secured to the bench",     critical:true  },
+  { id:"ppe",      label:"Eye protection on, ventilation running",     critical:true  },
+  { id:"exting",   label:"Fire extinguisher within reach",             critical:true  },
+  { id:"cables",   label:"Cables routed clear of moving parts",        critical:false },
+  { id:"logbook",  label:"Session log started",                        critical:false }
+];
+
+/* Deterministic PRNG (mulberry32) so every run reproduces the same streams. */
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* Simulated 60-second streams. All scenarios share the same normal opening,
+   so the baseline segment (first 20 points) is comparable across scenarios. */
+function generateScenario(name){
+  var rng = mulberry32(SEED);
+  function noise(amp){ return (rng() * 2 - 1) * amp; }
+  var points = [];
+  for (var i = 0; i < 60; i++){
+    var temp = 45 + noise(1.8);
+    var vib = Math.max(0.3, 0.8 + noise(0.18));
+    var current = 2.0 + noise(0.18);
+    if (name === "overheating" && i >= 20){
+      var ramp = i - 19;                       // +1.15 °C per second
+      temp = 45 + ramp * 1.15 + noise(0.8);
+      current = 2.0 + Math.min(0.6, ramp * 0.02) + noise(0.1);
+    }
+    if (name === "vibration" && i >= 35){
+      vib = 2.7 + 0.3 * Math.sin(i * 1.7) + noise(0.15);
+      temp = 47 + noise(1.0);
+    }
+    points.push({ t:i, temp:temp, vib:vib, current:current });
+  }
+  var checklist = CHECKLIST_TEMPLATE.map(function(item){
+    return { id:item.id, label:item.label, critical:item.critical,
+             checked: !(name === "vibration" && item.id === "secured") };
+  });
+  return { name:name, points:points, checklist:checklist };
+}
+
+/* ================= Offline fault-parameter pack =================
+   Format: benchguard.fault-pack/1 (see FAULT-PACK.md). Each entry is a
+   text-friendly parameter set — fault type, onset, duration, ramp/peak
+   values, operator note — of the shape a text-dataset tool (e.g. Adaption
+   Adaptive Data / Invent a Dataset) can emit as JSON completions. The
+   numeric stream is synthesized in-page from these parameters, so the
+   page stays offline with no API key at runtime.
+
+   SOURCE: entries derived from a real Adaption Adaptive Data export
+   (industrial_fault_diagnosis, 100 rows; 82 parsed, 12 selected and
+   bench-scale mapped, mapping documented in FAULT-PACK.md). */
+var FAULT_TYPES = ["overheat", "vibration_spike", "current_surge", "sensor_drift"];
+var FAULT_PACK = {
+  "schema": "benchguard.fault-pack/1",
+  "source": {
+    "kind": "adaption-invent",
+    "adaption_dataset_id": "industrial_fault_diagnosis",
+    "generated_on": "2026-12-24",
+    "note": "Generated with Adaption Adaptive Data (100-row export industrial_fault_diagnosis.csv); 82 rows parsed, 12 fault entries selected and bench-scale mapped (temp excess->ramp, vibration capped 4mm/s, current log-scaled). Numeric streams synthesized in-page from these parameters."
+  },
+  "entries": [
+    {
+      "id": "ad-01-gb-402",
+      "fault_type": "overheat",
+      "onset_s": 23,
+      "duration_s": 20,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.26,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GB-402 combined_fault: 98.5C, 12.4mm/s, 18.2A (critical)."
+    },
+    {
+      "id": "ad-02-pump-204-b",
+      "fault_type": "overheat",
+      "onset_s": 26,
+      "duration_s": 20,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.46,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption PUMP-204-B combined_fault: 98.5C, 14.2mm/s, 28.7A (critical)."
+    },
+    {
+      "id": "ad-03-gbx-402",
+      "fault_type": "overheat",
+      "onset_s": 29,
+      "duration_s": 21,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.27,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GBX-402 combined_fault: 98.4C, 14.2mm/s, 18.5A (critical)."
+    },
+    {
+      "id": "ad-04-gb-ind-7721",
+      "fault_type": "vibration_spike",
+      "onset_s": 32,
+      "duration_s": 32,
+      "temp_ramp_c_per_s": 0.44,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 2.91,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GB-IND-7721 vibration: 65C, 12.8mm/s, 8.2A (critical)."
+    },
+    {
+      "id": "ad-05-mot-uo-015",
+      "fault_type": "vibration_spike",
+      "onset_s": 35,
+      "duration_s": 35,
+      "temp_ramp_c_per_s": 0.23,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 2.95,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MOT-UO-015 vibration: 55.2C, 14.8mm/s, 8.9A (critical)."
+    },
+    {
+      "id": "ad-06-pump-cf-104",
+      "fault_type": "vibration_spike",
+      "onset_s": 38,
+      "duration_s": 40,
+      "temp_ramp_c_per_s": 0,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.27,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption PUMP-CF-104 vibration: 40C, 12.5mm/s, 18.5A (critical)."
+    },
+    {
+      "id": "ad-07-mch_050",
+      "fault_type": "current_surge",
+      "onset_s": 41,
+      "duration_s": 27,
+      "temp_ramp_c_per_s": 0.74,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MCH_050 overcurrent: 78.4C, 4.2mm/s, 185.6A (critical)."
+    },
+    {
+      "id": "ad-08-mtr-5510-c",
+      "fault_type": "current_surge",
+      "onset_s": 44,
+      "duration_s": 33,
+      "temp_ramp_c_per_s": 0.34,
+      "vibration_peak_mm_s": 3.5,
+      "current_peak_a": 3.9,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-5510-C overcurrent: 60.2C, 3.5mm/s, 78.9A (critical)."
+    },
+    {
+      "id": "ad-09-mch_017",
+      "fault_type": "current_surge",
+      "onset_s": 22,
+      "duration_s": 31,
+      "temp_ramp_c_per_s": 0.52,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MCH_017 overcurrent: 68.4C, 4.2mm/s, 145.8A (critical)."
+    },
+    {
+      "id": "ad-10-mtr-250lud-01",
+      "fault_type": "sensor_drift",
+      "onset_s": 25,
+      "duration_s": 30,
+      "temp_ramp_c_per_s": 0.56,
+      "vibration_peak_mm_s": 1.5,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-250LUD-01 sensor_drift: 70.2C, 1.5mm/s, 502A (medium)."
+    },
+    {
+      "id": "ad-11-mot-uo-088",
+      "fault_type": "sensor_drift",
+      "onset_s": 28,
+      "duration_s": 37,
+      "temp_ramp_c_per_s": 0.07,
+      "vibration_peak_mm_s": 2.8,
+      "current_peak_a": 2.93,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MOT-UO-088 sensor_drift: 48C, 2.8mm/s, 8.6A (medium)."
+    },
+    {
+      "id": "ad-12-mtr-1129-d",
+      "fault_type": "sensor_drift",
+      "onset_s": 31,
+      "duration_s": 36,
+      "temp_ramp_c_per_s": 0.16,
+      "vibration_peak_mm_s": 2.8,
+      "current_peak_a": 3.62,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-1129-D sensor_drift: 52C, 2.8mm/s, 41.5A (low)."
+    }
+  ]
+};
+
+/* Validate a fault pack before trusting it. Ranges keep entries physical
+   and keep onset at/after the 20 s baseline window so the baseline stays
+   clean. Returns { ok, errors, validEntries } — invalid entries are
+   reported, never silently repaired. */
+function validateFaultPack(pack){
+  var errors = [], valid = [], seen = {};
+  if (!pack || pack.schema !== "benchguard.fault-pack/1"){
+    return { ok:false, errors:["schema must be benchguard.fault-pack/1"], validEntries:[] };
+  }
+  if (!pack.source || typeof pack.source.kind !== "string" || !pack.source.kind){
+    errors.push("source.kind is required (provenance must be stated)");
+  }
+  if (pack.source && pack.source.kind === "adaption-invent" && !pack.source.adaption_dataset_id){
+    errors.push("adaption-invent source requires adaption_dataset_id as evidence");
+  }
+  if (!Array.isArray(pack.entries) || !pack.entries.length){
+    errors.push("entries must be a non-empty array");
+    return { ok:false, errors:errors, validEntries:[] };
+  }
+  var criticalIds = CHECKLIST_TEMPLATE.filter(function(i){ return i.critical; })
+    .map(function(i){ return i.id; });
+  function numIn(v, lo, hi){ return typeof v === "number" && isFinite(v) && v >= lo && v <= hi; }
+  pack.entries.forEach(function(e, idx){
+    var tag = (e && e.id) ? e.id : "entry[" + idx + "]", bad = [];
+    if (!e || typeof e.id !== "string" || !e.id) bad.push("id required");
+    else if (seen[e.id]) bad.push("duplicate id");
+    else seen[e.id] = true;
+    if (!e || FAULT_TYPES.indexOf(e.fault_type) < 0) bad.push("fault_type not in enum");
+    if (!e || !numIn(e.onset_s, BASELINE_POINTS, 50)) bad.push("onset_s must be 20..50 (after baseline)");
+    if (!e || !numIn(e.duration_s, 5, 40)) bad.push("duration_s must be 5..40");
+    if (!e || !numIn(e.temp_ramp_c_per_s, 0, 2)) bad.push("temp_ramp_c_per_s must be 0..2");
+    if (!e || !numIn(e.vibration_peak_mm_s, 0.8, 4)) bad.push("vibration_peak_mm_s must be 0.8..4");
+    if (!e || !numIn(e.current_peak_a, 2, 4)) bad.push("current_peak_a must be 2..4");
+    if (!e || typeof e.operator_note !== "string" || !e.operator_note.trim() ||
+        e.operator_note.length > 140) bad.push("operator_note required, <=140 chars");
+    if (e && e.critical_unchecked_id != null &&
+        criticalIds.indexOf(e.critical_unchecked_id) < 0){
+      bad.push("critical_unchecked_id must be null or a critical checklist id");
+    }
+    if (bad.length) errors.push(tag + ": " + bad.join("; "));
+    else valid.push(e);
+  });
+  return { ok: errors.length === 0, errors:errors, validEntries:valid };
+}
+
+function faultEntryById(id){
+  var found = FAULT_PACK.entries.filter(function(e){ return e.id === id; });
+  return found.length ? found[0] : FAULT_PACK.entries[0];
+}
+
+/* Synthesize a 60 s stream from one pack entry. Deterministic per entry
+   (seed derived from the entry id), same normal opening as the presets. */
+function generateFaultScenario(entry){
+  var h = SEED;
+  for (var c = 0; c < entry.id.length; c++) h = (Math.imul(h, 31) + entry.id.charCodeAt(c)) | 0;
+  var rng = mulberry32(h);
+  function noise(amp){ return (rng() * 2 - 1) * amp; }
+  var points = [];
+  for (var i = 0; i < 60; i++){
+    var temp = 45 + noise(1.8);
+    var vib = Math.max(0.3, 0.8 + noise(0.18));
+    var current = 2.0 + noise(0.18);
+    if (i >= entry.onset_s){
+      var elapsed = i - entry.onset_s + 1;
+      var env = Math.min(1, elapsed / entry.duration_s);   // 0..1 ramp-in envelope
+      temp = 45 + entry.temp_ramp_c_per_s * Math.min(elapsed, entry.duration_s) + noise(0.8);
+      vib = Math.max(0.3, 0.8 + (entry.vibration_peak_mm_s - 0.8) * env +
+                    0.15 * Math.sin(i * 1.7) * env + noise(0.12));
+      current = 2.0 + (entry.current_peak_a - 2.0) * env + noise(0.1);
+    }
+    points.push({ t:i, temp:temp, vib:vib, current:current });
+  }
+  var checklist = CHECKLIST_TEMPLATE.map(function(item){
+    return { id:item.id, label:item.label, critical:item.critical,
+             checked: item.id !== entry.critical_unchecked_id };
+  });
+  return { name:"faultpack:" + entry.id, entry:entry, points:points, checklist:checklist };
+}
+
+function mean(xs){ return xs.reduce(function(a,b){return a+b;},0) / xs.length; }
+function std(xs){
+  var m = mean(xs);
+  return Math.sqrt(xs.reduce(function(a,b){return a+(b-m)*(b-m);},0) / xs.length);
+}
+
+/* Baseline per channel from the first n points; std is floored so a very
+   quiet baseline cannot make the model hypersensitive. */
+function computeBaseline(points, n){
+  var head = points.slice(0, n || BASELINE_POINTS);
+  var base = {};
+  CHANNELS.forEach(function(ch){
+    var xs = head.map(function(p){ return p[ch.key]; });
+    var rawStd = std(xs);
+    base[ch.key] = { mean:mean(xs), stdRaw:rawStd, std:Math.max(rawStd, ch.stdFloor) };
+  });
+  return base;
+}
+
+function ewmaSeries(values, alpha){
+  var a = (alpha == null ? EWMA_ALPHA : alpha), out = [], prev = null;
+  values.forEach(function(v){
+    prev = (prev === null) ? v : a * v + (1 - a) * prev;
+    out.push(prev);
+  });
+  return out;
+}
+
+/* One channel's contribution to the 0-100 score. |z|<=0.5 is normal (0 points);
+   beyond that it saturates toward the channel weight. */
+function channelContribution(z, weight){
+  var excess = Math.abs(z) - 0.5;
+  if (excess <= 0) return 0;
+  return weight * (1 - Math.exp(-excess / 3));
+}
+
+/* Evaluate one instant: model score + guardrails + explainable reasons. */
+function evaluateAt(points, index, checklist){
+  var baseline = computeBaseline(points, BASELINE_POINTS);
+  var reasons = [], score = 0;
+  CHANNELS.forEach(function(ch){
+    var smoothedAll = ewmaSeries(points.slice(0, index + 1).map(function(p){ return p[ch.key]; }));
+    var smoothed = smoothedAll[smoothedAll.length - 1];
+    var b = baseline[ch.key];
+    var z = (smoothed - b.mean) / b.std;
+    var contribution = channelContribution(z, ch.weight);
+    score += contribution;
+    reasons.push({
+      key:ch.key, label:ch.label, unit:ch.unit, decimals:ch.decimals,
+      current:points[index][ch.key], smoothed:smoothed,
+      baselineMean:b.mean, baselineStd:b.std, z:z, contribution:contribution
+    });
+  });
+  score = Math.round(score * 10) / 10;
+
+  var guardrails = [];
+  if (points[index].temp >= TEMP_GUARDRAIL_C){
+    guardrails.push("Temperature " + points[index].temp.toFixed(1) +
+      " °C reached the " + TEMP_GUARDRAIL_C + " °C hard limit");
+  }
+  var criticalUnchecked = checklist.filter(function(i){ return i.critical && !i.checked; });
+  criticalUnchecked.forEach(function(i){
+    guardrails.push("Critical checklist item unchecked: " + i.label);
+  });
+  var nonCriticalUnchecked = checklist.filter(function(i){ return !i.critical && !i.checked; });
+
+  var verdict, source, headline;
+  if (guardrails.length){
+    verdict = "Stop"; source = "guardrail";
+    headline = "Guardrail override — " + guardrails[0] + ". The model score (" + score +
+      ") does not get a vote on hard limits.";
+  } else if (score > HIGH_AT){
+    verdict = "Stop"; source = "model";
+    headline = "High risk: model score " + score + " > " + HIGH_AT +
+      ", corroborated across channels. Stop and inspect before continuing.";
+  } else if (score >= WARN_AT){
+    verdict = "Warning"; source = "model";
+    headline = "Model warning: risk score " + score + " is in the " + WARN_AT + "–" + HIGH_AT +
+      " band. Something is drifting from baseline — check the reasons below.";
+  } else if (nonCriticalUnchecked.length){
+    verdict = "Warning"; source = "checklist";
+    headline = "Sensors look normal (score " + score + "), but non-critical item(s) are unchecked: " +
+      nonCriticalUnchecked.map(function(i){ return i.label; }).join("; ") + ".";
+  } else {
+    verdict = "Ready"; source = "none";
+    headline = "Checklist complete and every channel is near its baseline (score " + score +
+      "). Keep watching the trend.";
+  }
+  return { index:index, t:points[index].t, score:score, verdict:verdict, source:source,
+           headline:headline, guardrails:guardrails, reasons:reasons, baseline:baseline };
+}
+
+function evaluateScenario(name){
+  var s = generateScenario(name);
+  return s.points.map(function(_, i){ return evaluateAt(s.points, i, s.checklist); });
+}
+
+/* ================= UI wiring (browser only) ================= */
+if (typeof document !== "undefined"){
+  var state = { name:"normal", faultId:FAULT_PACK.entries[0].id, points:[], checklist:[],
+                index:0, playing:false, timer:null, log:[], lastVerdict:null };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function fmt(v, d){ return Number(v).toFixed(d); }
+  function logEvent(msg){
+    state.log.push("[t=" + state.index + "s] " + msg);
+    $("log").textContent = state.log.join("\n");
+    $("log").scrollTop = $("log").scrollHeight;
+  }
+
+  function buildChecklist(){
+    var box = $("checklist"); box.innerHTML = "";
+    state.checklist.forEach(function(item){
+      var label = document.createElement("label"); label.className = "check";
+      var input = document.createElement("input");
+      input.type = "checkbox"; input.checked = item.checked;
+      input.setAttribute("aria-label", item.label);
+      input.addEventListener("change", function(){
+        item.checked = input.checked;
+        logEvent("Checklist: " + (item.checked ? "checked" : "UNCHECKED") + " — " + item.label +
+                 (item.critical ? " (critical)" : ""));
+        render(true);
+      });
+      var span = document.createElement("span");
+      span.innerHTML = item.label + (item.critical ? ' <span class="crit">CRITICAL</span>' : "");
+      label.appendChild(input); label.appendChild(span); box.appendChild(label);
+    });
+  }
+
+  function buildSensors(){
+    var box = $("sensors"); box.innerHTML = "";
+    CHANNELS.forEach(function(ch){
+      var d = document.createElement("div"); d.className = "sensor";
+      d.innerHTML = '<div class="name">' + ch.label + " (" + ch.unit + ')</div>' +
+        '<div class="val" id="val-' + ch.key + '">–</div>' +
+        '<div class="sub" id="sub-' + ch.key + '"></div>' +
+        '<canvas id="spark-' + ch.key + '" width="220" height="44" aria-hidden="true"></canvas>';
+      box.appendChild(d);
+    });
+  }
+
+  function drawSpark(ch){
+    var canvas = $("spark-" + ch.key); if (!canvas) return;
+    var ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var lo = ch.range[0], hi = ch.range[1];
+    function X(i){ return (i / 59) * (W - 4) + 2; }
+    function Y(v){ return H - 3 - ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (H - 6); }
+    if (ch.guardrail != null){
+      ctx.strokeStyle = "#b91c1c"; ctx.setLineDash([4, 3]); ctx.beginPath();
+      ctx.moveTo(0, Y(ch.guardrail)); ctx.lineTo(W, Y(ch.guardrail)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2; ctx.beginPath();
+    state.points.forEach(function(p, i){
+      if (i > state.index) return;
+      if (i === 0) ctx.moveTo(X(i), Y(p[ch.key])); else ctx.lineTo(X(i), Y(p[ch.key]));
+    });
+    ctx.stroke();
+    ctx.fillStyle = "#14213d";
+    ctx.beginPath(); ctx.arc(X(state.index), Y(state.points[state.index][ch.key]), 3, 0, 7); ctx.fill();
+  }
+
+  function render(logTransition){
+    var r = evaluateAt(state.points, state.index, state.checklist);
+    var box = $("verdictBox");
+    box.className = "verdict " + r.verdict.toLowerCase();
+    $("verdictWord").textContent = r.verdict === "Ready" ? "✅ Ready"
+      : r.verdict === "Warning" ? "⚠️ Warning" : "🛑 Stop";
+    $("verdictWhy").textContent = r.headline;
+    $("scoreNum").textContent = r.score;
+    $("scoreFill").style.width = r.score + "%";
+    $("scoreFill").style.background = r.score > HIGH_AT ? "#b91c1c"
+      : r.score >= WARN_AT ? "#d97706" : "#15803d";
+    $("timeSlider").value = state.index;
+    $("timeLabel").textContent = "t = " + state.index + "s / 59s";
+    $("timeSlider").setAttribute("aria-valuetext", state.index + " seconds");
+    $("guardrailLine").innerHTML = r.guardrails.length
+      ? "<b>Guardrail triggered:</b> " + r.guardrails.join(" · ")
+      : "Guardrails: none triggered (temperature &lt; " + TEMP_GUARDRAIL_C +
+        " °C and all critical items checked).";
+    $("reasons").innerHTML = r.reasons.map(function(x){
+      return "<tr><td><b>" + x.label + "</b></td>" +
+        "<td>" + fmt(x.current, x.decimals) + " " + x.unit + "</td>" +
+        "<td>" + fmt(x.smoothed, x.decimals) + " " + x.unit + "</td>" +
+        "<td>" + fmt(x.baselineMean, x.decimals) + " ± " + fmt(x.baselineStd, x.decimals) + " " + x.unit + "</td>" +
+        "<td>" + (x.z >= 0 ? "+" : "") + fmt(x.z, 2) + "</td>" +
+        "<td>" + fmt(x.contribution, 1) + "</td></tr>";
+    }).join("");
+    CHANNELS.forEach(function(ch){
+      var reason = r.reasons.filter(function(x){ return x.key === ch.key; })[0];
+      $("val-" + ch.key).textContent = fmt(reason.current, ch.decimals) + " " + ch.unit;
+      $("sub-" + ch.key).textContent = "baseline " + fmt(reason.baselineMean, ch.decimals) +
+        " ± " + fmt(reason.baselineStd, ch.decimals) + " · z " +
+        (reason.z >= 0 ? "+" : "") + fmt(reason.z, 2);
+      drawSpark(ch);
+    });
+    if (state.lastVerdict !== r.verdict){
+      $("verdictAnnouncer").textContent = r.verdict + ". " + r.headline;
+    }
+    if (logTransition && state.lastVerdict !== r.verdict){
+      logEvent("Verdict → " + r.verdict + " (score " + r.score + ", via " + r.source + "): " + r.headline);
+    }
+    state.lastVerdict = r.verdict;
+    return r;
+  }
+
+  function stopPlaying(){
+    state.playing = false;
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    $("playBtn").textContent = "▶ Play";
+  }
+  function advance(){
+    if (state.index >= 59){ stopPlaying(); return; }
+    state.index += 1;
+    render(true);
+    if (state.index >= 59) stopPlaying();
+  }
+  function loadScenario(name, autoplay){
+    stopPlaying();
+    var s = (name === "faultpack")
+      ? generateFaultScenario(faultEntryById(state.faultId))
+      : generateScenario(name);
+    state.name = name; state.points = s.points; state.checklist = s.checklist;
+    state.index = 0; state.lastVerdict = null;
+    ["normal", "overheating", "vibration", "faultpack"].forEach(function(n){
+      $("sc-" + n).classList.toggle("active", n === name);
+      $("sc-" + n).setAttribute("aria-pressed", n === name ? "true" : "false");
+    });
+    buildChecklist();
+    if (name === "faultpack"){
+      var e = s.entry;
+      logEvent("Fault pack entry loaded: " + e.id + " (" + e.fault_type + ", onset t=" +
+        e.onset_s + "s) — " + e.operator_note +
+        " [pack source: " + FAULT_PACK.source.kind + "]");
+    } else {
+      logEvent("Scenario loaded: " + name + " (simulated data, seed " + SEED + ")");
+    }
+    render(true);
+    if (autoplay){
+      state.playing = true; $("playBtn").textContent = "⏸ Pause";
+      state.timer = setInterval(advance, 160);
+    }
+  }
+
+  $("sc-normal").addEventListener("click", function(){ loadScenario("normal", true); });
+  $("sc-overheating").addEventListener("click", function(){ loadScenario("overheating", true); });
+  $("sc-vibration").addEventListener("click", function(){ loadScenario("vibration", true); });
+  $("sc-faultpack").addEventListener("click", function(){ loadScenario("faultpack", true); });
+  (function buildFaultSelect(){
+    var sel = $("faultSelect");
+    FAULT_PACK.entries.forEach(function(e){
+      var opt = document.createElement("option");
+      opt.value = e.id;
+      opt.textContent = e.id + " · " + e.fault_type.replace(/_/g, " ") +
+        " · onset " + e.onset_s + "s";
+      sel.appendChild(opt);
+    });
+    sel.value = state.faultId;
+    $("packSource").textContent = FAULT_PACK.entries.length +
+      " entries embedded offline · source: " + FAULT_PACK.source.kind +
+      (FAULT_PACK.source.adaption_dataset_id
+        ? " (Adaption dataset " + FAULT_PACK.source.adaption_dataset_id + ")"
+        : " — generated with Adaption Adaptive Data");
+    sel.addEventListener("change", function(){
+      state.faultId = sel.value;
+      loadScenario("faultpack", true);
+    });
+  })();
+  $("playBtn").addEventListener("click", function(){
+    if (state.playing){ stopPlaying(); return; }
+    if (state.index >= 59){ state.index = 0; state.lastVerdict = null; render(true); }
+    state.playing = true; $("playBtn").textContent = "⏸ Pause";
+    state.timer = setInterval(advance, 160);
+  });
+  $("stepBtn").addEventListener("click", function(){ stopPlaying(); advance(); });
+  $("endBtn").addEventListener("click", function(){
+    stopPlaying();
+    while (state.index < 59){ state.index += 1; render(true); }
+  });
+  $("resetBtn").addEventListener("click", function(){ loadScenario(state.name, false); });
+  $("timeSlider").addEventListener("input", function(e){
+    stopPlaying(); state.index = Number(e.target.value); render(false);
+  });
+  function logText(){
+    return "BenchGuard event log — SIMULATED DATA (seed " + SEED + ")\n" +
+      "Current scenario: " + state.name + " (log may include earlier scenarios; each load is marked)\n" + state.log.join("\n") + "\n";
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var done = function(){ $("copyMsg").textContent = "Copied ✓"; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(logText()).then(done, function(){
+        $("copyMsg").textContent = "Copy blocked by browser — use Download instead.";
+      });
+    } else { $("copyMsg").textContent = "Copy unavailable here — use Download instead."; }
+  });
+  $("downloadBtn").addEventListener("click", function(){
+    var blob = new Blob([logText()], { type:"text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "benchguard-log-" + state.name + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  buildSensors();
+  loadScenario("normal", false);
+  state.index = 25;           // open on a settled Ready state, not t=0
+  state.lastVerdict = null;
+  render(false);
+  logEvent("Opening preview at t=25s — pick a scenario or press Reset to watch from t=0.");
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { CHANNELS:CHANNELS, CHECKLIST_TEMPLATE:CHECKLIST_TEMPLATE,
+    TEMP_GUARDRAIL_C:TEMP_GUARDRAIL_C, WARN_AT:WARN_AT, HIGH_AT:HIGH_AT,
+    mulberry32:mulberry32, generateScenario:generateScenario,
+    computeBaseline:computeBaseline, ewmaSeries:ewmaSeries,
+    channelContribution:channelContribution, evaluateAt:evaluateAt,
+    evaluateScenario:evaluateScenario, mean:mean, std:std,
+    FAULT_PACK:FAULT_PACK, FAULT_TYPES:FAULT_TYPES,
+    validateFaultPack:validateFaultPack, faultEntryById:faultEntryById,
+    generateFaultScenario:generateFaultScenario };
+}
+</script>
+</body>
+</html>
