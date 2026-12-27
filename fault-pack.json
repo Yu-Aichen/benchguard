@@ -1,0 +1,143 @@
+{
+  "schema": "benchguard.fault-pack/1",
+  "source": {
+    "kind": "adaption-invent",
+    "adaption_dataset_id": "industrial_fault_diagnosis",
+    "generated_on": "2026-12-24",
+    "note": "Generated with Adaption Adaptive Data (100-row export industrial_fault_diagnosis.csv); 82 rows parsed, 12 fault entries selected and bench-scale mapped (temp excess->ramp, vibration capped 4mm/s, current log-scaled). Numeric streams synthesized in-page from these parameters."
+  },
+  "entries": [
+    {
+      "id": "ad-01-gb-402",
+      "fault_type": "overheat",
+      "onset_s": 23,
+      "duration_s": 20,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.26,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GB-402 combined_fault: 98.5C, 12.4mm/s, 18.2A (critical)."
+    },
+    {
+      "id": "ad-02-pump-204-b",
+      "fault_type": "overheat",
+      "onset_s": 26,
+      "duration_s": 20,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.46,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption PUMP-204-B combined_fault: 98.5C, 14.2mm/s, 28.7A (critical)."
+    },
+    {
+      "id": "ad-03-gbx-402",
+      "fault_type": "overheat",
+      "onset_s": 29,
+      "duration_s": 21,
+      "temp_ramp_c_per_s": 1.19,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.27,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GBX-402 combined_fault: 98.4C, 14.2mm/s, 18.5A (critical)."
+    },
+    {
+      "id": "ad-04-gb-ind-7721",
+      "fault_type": "vibration_spike",
+      "onset_s": 32,
+      "duration_s": 32,
+      "temp_ramp_c_per_s": 0.44,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 2.91,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption GB-IND-7721 vibration: 65C, 12.8mm/s, 8.2A (critical)."
+    },
+    {
+      "id": "ad-05-mot-uo-015",
+      "fault_type": "vibration_spike",
+      "onset_s": 35,
+      "duration_s": 35,
+      "temp_ramp_c_per_s": 0.23,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 2.95,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MOT-UO-015 vibration: 55.2C, 14.8mm/s, 8.9A (critical)."
+    },
+    {
+      "id": "ad-06-pump-cf-104",
+      "fault_type": "vibration_spike",
+      "onset_s": 38,
+      "duration_s": 40,
+      "temp_ramp_c_per_s": 0,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 3.27,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption PUMP-CF-104 vibration: 40C, 12.5mm/s, 18.5A (critical)."
+    },
+    {
+      "id": "ad-07-mch_050",
+      "fault_type": "current_surge",
+      "onset_s": 41,
+      "duration_s": 27,
+      "temp_ramp_c_per_s": 0.74,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MCH_050 overcurrent: 78.4C, 4.2mm/s, 185.6A (critical)."
+    },
+    {
+      "id": "ad-08-mtr-5510-c",
+      "fault_type": "current_surge",
+      "onset_s": 44,
+      "duration_s": 33,
+      "temp_ramp_c_per_s": 0.34,
+      "vibration_peak_mm_s": 3.5,
+      "current_peak_a": 3.9,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-5510-C overcurrent: 60.2C, 3.5mm/s, 78.9A (critical)."
+    },
+    {
+      "id": "ad-09-mch_017",
+      "fault_type": "current_surge",
+      "onset_s": 22,
+      "duration_s": 31,
+      "temp_ramp_c_per_s": 0.52,
+      "vibration_peak_mm_s": 4,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MCH_017 overcurrent: 68.4C, 4.2mm/s, 145.8A (critical)."
+    },
+    {
+      "id": "ad-10-mtr-250lud-01",
+      "fault_type": "sensor_drift",
+      "onset_s": 25,
+      "duration_s": 30,
+      "temp_ramp_c_per_s": 0.56,
+      "vibration_peak_mm_s": 1.5,
+      "current_peak_a": 4,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-250LUD-01 sensor_drift: 70.2C, 1.5mm/s, 502A (medium)."
+    },
+    {
+      "id": "ad-11-mot-uo-088",
+      "fault_type": "sensor_drift",
+      "onset_s": 28,
+      "duration_s": 37,
+      "temp_ramp_c_per_s": 0.07,
+      "vibration_peak_mm_s": 2.8,
+      "current_peak_a": 2.93,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MOT-UO-088 sensor_drift: 48C, 2.8mm/s, 8.6A (medium)."
+    },
+    {
+      "id": "ad-12-mtr-1129-d",
+      "fault_type": "sensor_drift",
+      "onset_s": 31,
+      "duration_s": 36,
+      "temp_ramp_c_per_s": 0.16,
+      "vibration_peak_mm_s": 2.8,
+      "current_peak_a": 3.62,
+      "critical_unchecked_id": null,
+      "operator_note": "Adaption MTR-1129-D sensor_drift: 52C, 2.8mm/s, 41.5A (low)."
+    }
+  ]
+}
