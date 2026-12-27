@@ -1,0 +1,1949 @@
+enhanced_prompt,enhanced_completion
+"{""equipment_id"": ""MTR-250LUD-01"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 70.2, ""vibration_mm_s"": 1.5, ""current_a"": 502.0, ""sensor_drift_percent"": 4.8, ""fault_label"": ""sensor_drift"", ""severity"": ""medium"", ""short natural-language fault description"": ""Sensor drift percentage elevated to 4.8%, indicating potential calibration loss in the vibration or temperature transducer. Physical parameters appear stable, but data reliability is compromised."", ""recommended_action"": ""Calibrate or replace affected sensors. Validate readings with handheld diagnostic tools before relying on automated alerts.""}","equipment_id: MTR-250LUD-01
+equipment_type: motor
+timestamp: 2006-04-15T14:30:00Z
+temperature_c: 68.5
+vibration_mm_s: 1.4
+current_a: 498.2
+sensor_drift_percent: 4.8
+fault_label: sensor_drift
+severity: medium
+short natural-language fault description: Sensor drift percentage elevated to 4.8%, indicating potential calibration loss in the vibration or temperature transducer while physical parameters remain within normal operating ranges.
+recommended_action: Calibrate or replace affected sensors and validate readings with handheld diagnostic tools before relying on automated alerts."
+"Generate a telemetry log record for a gearbox unit (ID: GB-402) showing signs of combined fault conditions. The record needs to include realistic sensor readings for temperature, vibration, current, and drift, along with the appropriate fault label, severity rating, a concise description of the anomalies, and a recommended corrective action for our predictive maintenance model training.","{
+  ""equipment_id"": ""GB-402"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-10-27T14:35:22Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 12.4,
+  ""current_a"": 18.2,
+  ""sensor_drift_percent"": 4.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Elevated temperature and excessive vibration detected alongside abnormal current draw and significant sensor drift, indicating imminent mechanical failure."",
+  ""recommended_action"": ""Immediate shutdown required. Isolate unit GB-402, perform emergency inspection of gear mesh and bearings, and recalibrate or replace faulty sensors before restart.""
+}"
+"Generate a telemetry log entry for Motor ID MCH_050 exhibiting a critical overcurrent fault. Include timestamp, sensor readings (temperature, vibration, current, drift), fault label, severity, a short description of the anomaly, and the recommended corrective action. Output as strict JSON.","{
+  ""equipment_id"": ""MCH_050"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 78.4,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 185.6,
+  ""sensor_drift_percent"": 0.8,
+  ""fault_label"": ""overcurrent"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Current draw significantly exceeds rated capacity while temperature and vibration remain within operational limits, indicating electrical overload or winding short."",
+  ""recommended_action"": ""Immediately isolate motor from power source, inspect windings for shorts, and verify load conditions before restart.""
+}"
+"I am a statistician specializing in unsupervised learning and the interpretation of complex clusters within high-dimensional telemetry data. Consider a dataset of industrial machinery (motors, pumps, compressors, gearboxes) that logs temperature, vibration, current, and sensor drift alongside structured fault labels, severity ratings, natural-language anomaly summaries, and repair recommendations. The data is designed to reflect realistic progressions from normal operation to specific single-parameter faults and finally to combined system failures. Using rigorous statistical validation, propose an approach to identify latent subgroups within the 'combined fault' category that might not be immediately obvious from the labeled metadata. Describe a visualization technique that can project these high-dimensional sensor relationships into a 2D space while preserving the local structure of the anomaly descriptions, allowing for the discovery of novel fault patterns.","```json
+[
+  {
+    ""equipment_id"": ""MOT-101"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 62.5,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 14.5,
+    ""sensor_drift_percent"": 0.12,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""System operating within nominal parameters."",
+    ""recommended_action"": ""Continue routine monitoring.""
+  },
+  {
+    ""equipment_id"": ""PMP-202"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:05:00Z"",
+    ""temperature_c"": 64.8,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 14.9,
+    ""sensor_drift_percent"": 0.08,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""All telemetry readings are stable."",
+    ""recommended_action"": ""No action required.""
+  },
+  {
+    ""equipment_id"": ""CMP-303"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:10:00Z"",
+    ""temperature_c"": 108.5,
+    ""vibration_mm_s"": 3.1,
+    ""current_a"": 16.2,
+    ""sensor_drift_percent"": 0.45,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Excessive thermal buildup detected in winding assembly."",
+    ""recommended_action"": ""Inspect cooling systems and reduce load immediately.""
+  },
+  {
+    ""equipment_id"": ""GBX-404"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 112.3,
+    ""vibration_mm_s"": 2.9,
+    ""current_a"": 15.8,
+    ""sensor_drift_percent"": 0.31,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Lubricant temperature exceeds safe operational threshold."",
+    ""recommended_action"": ""Check oil levels and flow rates; schedule maintenance.""
+  },
+  {
+    ""equipment_id"": ""MOT-105"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:20:00Z"",
+    ""temperature_c"": 66.1,
+    ""vibration_mm_s"": 9.8,
+    ""current_a"": 15.5,
+    ""sensor_drift_percent"": 0.22,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""High frequency oscillation indicating bearing wear or misalignment."",
+    ""recommended_action"": ""Perform vibration analysis and align shaft coupling.""
+  },
+  {
+    ""equipment_id"": ""PMP-206"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:25:00Z"",
+    ""temperature_c"": 65.5,
+    ""vibration_mm_s"": 8.5,
+    ""current_a"": 15.3,
+    ""sensor_drift_percent"": 0.15,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Cavitation suspected due to elevated vibration signatures."",
+    ""recommended_action"": ""Inspect impeller and suction line for obstructions.""
+  },
+  {
+    ""equipment_id"": ""CMP-307"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:30:00Z"",
+    ""temperature_c"": 67.0,
+    ""vibration_mm_s"": 2.6,
+    ""current_a"": 38.4,
+    ""sensor_drift_percent"": 0.51,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw exceeds rated capacity by significant margin."",
+    ""recommended_action"": ""Check for mechanical binding or electrical short circuits.""
+  },
+  {
+    ""equipment_id"": ""GBX-408"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:35:00Z"",
+    ""temperature_c"": 66.5,
+    ""vibration_mm_s"": 2.7,
+    ""current_a"": 36.9,
+    ""sensor_drift_percent"": 0.38,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Motor overload driving excessive current through gearbox."",
+    ""recommended_action"": ""Verify load requirements and motor sizing.""
+  },
+  {
+    ""equipment_id"": ""MOT-109"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:40:00Z"",
+    ""temperature_c"": 65.8,
+    ""vibration_mm_s"": 2.3,
+    ""current_a"": 15.2,
+    ""sensor_drift_percent"": 8.5,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Temperature sensor reading deviates from physical baseline."",
+    ""recommended_action"": ""Calibrate or replace faulty temperature sensor.""
+  },
+  {
+    ""equipment_id"": ""PMP-210"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:45:00Z"",
+    ""temperature_c"": 65.3,
+    ""vibration_mm_s"": 2.4,
+    ""current_a"": 15.0,
+    ""sensor_drift_percent"": 7.2,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Vibration sensor baseline has shifted over time."",
+    ""recommended_action"": ""Reset sensor baseline or replace vibration transducer.""
+  },
+  {
+    ""equipment_id"": ""CMP-311"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:50:00Z"",
+    ""temperature_c"": 98.5,
+    ""vibration_mm_s"": 7.8,
+    ""current_a"": 32.1,
+    ""sensor_drift_percent"": 1.2,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Simultaneous overheat and vibration indicating mechanical seizure."",
+    ""recommended_action"": ""Apply unsupervised clustering (DBSCAN) to identify latent subgroups; project telemetry via UMAP to 2D space preserving local anomaly structure.""
+  },
+  {
+    ""equipment_id"": ""GBX-412"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:55:00Z"",
+    ""temperature_c"": 85.0,
+    ""vibration_mm_s"": 6.5,
+    ""current_a"": 34.5,
+    ""sensor_drift_percent"": 6.8,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Complex failure mode involving current spike and sensor degradation."",
+    ""recommended_action"": ""Isolate unit and perform cluster analysis on telemetry.""
+  }
+]
+```"
+"{""equipment_id"": ""MTR-8421-A"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T09:15:00Z"", ""temperature_c"": 68.5, ""vibration_mm_s"": 2.1, ""current_a"": 45.2, ""sensor_drift_percent"": 0.8, ""fault_label"": ""overheat"", ""severity"": ""medium"", ""short natural-language fault description"": ""Motor operating temperature is elevated at 68.5°C, exceeding the standard baseline for this load, while vibration and current remain within normal limits."", ""recommended_action"": ""Inspect cooling fans and air intake vents for blockage; verify ambient temperature conditions and reduce load if necessary.""}","{""equipment_id"": ""MTR-8421-A"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T09:15:00Z"", ""temperature_c"": 92.4, ""vibration_mm_s"": 2.3, ""current_a"": 46.1, ""sensor_drift_percent"": 0.5, ""fault_label"": ""overheat"", ""severity"": ""medium"", ""short natural-language fault description"": ""Motor operating temperature is significantly elevated at 92.4°C, indicating potential cooling system restriction or excessive ambient heat, while vibration and current remain within normal operational ranges."", ""recommended_action"": ""Immediately inspect cooling fans and air intake vents for blockage or debris; verify ambient temperature conditions and consider temporary load reduction until thermal stability is restored.""}"
+"Generate a single telemetry record for a centrifugal pump exhibiting a combined fault condition. The output must be a raw JSON object containing the following fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, short natural-language fault description, and recommended_action. Ensure the numerical sensor values are realistic for a 'combined_fault' scenario (elevated temperature, vibration, current, and drift) and set the severity to 'critical'. Do not include any markdown formatting or explanatory text outside the JSON structure.","{""equipment_id"": ""PUMP-204-B"", ""equipment_type"": ""pump"", ""timestamp"": ""2023-11-14T09:42:18Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 14.2, ""current_a"": 28.7, ""sensor_drift_percent"": 8.4, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Simultaneous detection of excessive bearing temperature, severe vibration amplitude, motor overcurrent, and significant sensor calibration drift indicating imminent mechanical failure."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process flow, lock out power source, and dispatch mechanical team for bearing replacement and motor winding inspection. Calibrate or replace affected sensors before restart.""}"
+"Generate a single, realistic telemetry log record for a gearbox exhibiting a 'combined_fault' condition. The record must be formatted as a structured JSON object containing the following fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, a short natural-language description of the anomalies, and a recommended corrective action. Ensure the numerical values are internally consistent with a high-severity combined fault involving both overheating and excessive vibration.","{
+  ""equipment_id"": ""GBX-402"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-11-14T09:42:15Z"",
+  ""temperature_c"": 98.4,
+  ""vibration_mm_s"": 14.2,
+  ""current_a"": 18.5,
+  ""sensor_drift_percent"": 2.1,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Simultaneous detection of critical overheating (98.4°C) and severe vibration levels (14.2 mm/s), indicating potential bearing seizure and lubrication failure."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate unit, lockout/tagout, and dispatch maintenance team for bearing replacement and oil system inspection. Do not restart until full diagnostic clearance.""
+}"
+"Generate a single structured telemetry record for a gearbox exhibiting a combined fault condition. The output must be a valid JSON object containing the equipment_id, equipment_type, timestamp, sensor readings (temperature_c, vibration_mm_s, current_a, sensor_drift_percent), fault_label, severity, a short natural-language description of the anomalies, and the recommended corrective action. Ensure the numerical values realistically reflect a critical combined fault scenario.","{
+  ""equipment_id"": ""GB-2049-XJ"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-11-14T08:42:15Z"",
+  ""temperature_c"": 98.4,
+  ""vibration_mm_s"": 18.7,
+  ""current_a"": 42.1,
+  ""sensor_drift_percent"": 8.5,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Simultaneous detection of excessive housing temperature, severe vibration amplitude exceeding ISO limits, elevated motor current draw, and significant sensor calibration drift."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate equipment, lockout/tagout power source, and dispatch senior maintenance team for full bearing inspection and sensor recalibration. Do not restart until root cause analysis is complete.""
+}"
+"{""equipment_id"": ""MTR-1129-D"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T13:30:00Z"", ""temperature_c"": 52.0, ""vibration_mm_s"": 2.8, ""current_a"": 41.5, ""sensor_drift_percent"": 12.5, ""fault_label"": ""sensor_drift"", ""severity"": ""low"", ""short natural-language fault description"": ""Sensor drift percentage is abnormally high at 12.5%, indicating calibration loss, while physical parameters appear stable."", ""recommended_action"": ""Recalibrate or replace the primary vibration and temperature sensors; validate readings against a handheld reference meter.""}","{""equipment_id"": ""MTR-1129-D"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T13:30:00Z"", ""temperature_c"": 52.0, ""vibration_mm_s"": 2.8, ""current_a"": 41.5, ""sensor_drift_percent"": 12.5, ""fault_label"": ""sensor_drift"", ""severity"": ""low"", ""short natural-language fault description"": ""Sensor drift percentage is abnormally high at 12.5%, indicating calibration loss, while physical parameters appear stable."", ""recommended_action"": ""Recalibrate or replace the primary vibration and temperature sensors; validate readings against a handheld reference meter.""}"
+"{""equipment_id"": ""MTR5"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T10:50:00Z"", ""temperature_c"": 68.9, ""vibration_mm_s"": 7.4, ""current_a"": 13.6, ""sensor_drift_percent"": 0.9, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Mechanical looseness detected due to missing hold down bolts on pump body and volute, causing increased vibration levels."", ""recommended_action"": ""Install replacement hold down fasteners immediately and verify torque settings on existing fasteners.""}","{""equipment_id"": ""MTR5"", ""equipment_type"": ""pump"", ""timestamp"": ""2024-03-14T10:50:00Z"", ""temperature_c"": 68.9, ""vibration_mm_s"": 7.4, ""current_a"": 13.6, ""sensor_drift_percent"": 0.9, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Mechanical looseness detected due to missing hold down bolts on pump body and volute, causing increased vibration levels."", ""recommended_action"": ""Install replacement hold down fasteners immediately and verify torque settings on existing fasteners.""}"
+"{""equipment_id"": ""DC10"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T11:30:00Z"", ""temperature_c"": 92.1, ""vibration_mm_s"": 18.0, ""current_a"": 22.5, ""sensor_drift_percent"": 2.5, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Critical vibration levels up to 18mm/s at fan and 15mm/s at motor combined with suspected rotating looseness and imbalance; guard bolts have fallen out causing frame dismantling."", ""recommended_action"": ""Immediate rebuild or replacement of fan required; conduct onsite inspection to assess severity and prevent critical failure.""}","equipment_id: DC10
+equipment_type: motor
+timestamp: 2024-03-14T11:30:00Z
+temperature_c: 92.1
+vibration_mm_s: 18.0
+current_a: 22.5
+sensor_drift_percent: 2.5
+fault_label: combined_fault
+severity: critical
+short natural-language fault description: Critical vibration levels up to 18mm/s at fan and 15mm/s at motor combined with suspected rotating looseness and imbalance; guard bolts have fallen out causing frame dismantling.
+recommended_action: Immediate rebuild or replacement of fan required; conduct onsite inspection to assess severity and prevent critical failure."
+"{""equipment_id"": ""MTR-5510-C"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T11:05:00Z"", ""temperature_c"": 60.2, ""vibration_mm_s"": 3.5, ""current_a"": 78.9, ""sensor_drift_percent"": 1.2, ""fault_label"": ""overcurrent"", ""severity"": ""critical"", ""short natural-language fault description"": ""Current draw spiked to 78.9A, far exceeding the rated capacity, indicating a potential locked rotor or severe mechanical overload condition."", ""recommended_action"": ""Trip the breaker immediately to prevent winding damage; inspect driven equipment for mechanical seizure or binding.""}","{""equipment_id"": ""MTR-5510-C"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T11:05:00Z"", ""temperature_c"": 60.2, ""vibration_mm_s"": 3.5, ""current_a"": 78.9, ""sensor_drift_percent"": 1.2, ""fault_label"": ""overcurrent"", ""severity"": ""critical"", ""short natural-language fault description"": ""Current draw spiked to 78.9A, far exceeding the rated capacity, indicating a potential locked rotor or severe mechanical overload condition."", ""recommended_action"": ""Trip the breaker immediately to prevent winding damage; inspect driven equipment for mechanical seizure or binding.""}"
+"I am developing a predictive maintenance model for industrial compressors. My data includes temperature, current, and sensor drift, as well as a 'Recommended Corrective Action' column. I need to visualize the 'lead time' between the first appearance of a parameter anomaly and the actual fault occurrence. How can I create a visualization that maps the trajectory of temperature and current readings over time for a specific fault category, and what is the best way to overlay the severity rating to show the progression toward failure?","```json
+[
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-01T08:00:00Z"",
+    ""temperature_c"": 65.0,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 15.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Operational parameters within standard baseline ranges."",
+    ""recommended_action"": ""Continue routine monitoring schedule.""
+  },
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-02T08:00:00Z"",
+    ""temperature_c"": 110.0,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 16.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Excessive thermal buildup detected in compression chamber."",
+    ""recommended_action"": ""Inspect cooling system and reduce load immediately.""
+  },
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-03T08:00:00Z"",
+    ""temperature_c"": 70.0,
+    ""vibration_mm_s"": 9.0,
+    ""current_a"": 15.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short_natural_language_fault_description"": ""Abnormal mechanical oscillation exceeding baseline thresholds."",
+    ""recommended_action"": ""Check bearing alignment and mounting bolts for looseness.""
+  },
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-04T08:00:00Z"",
+    ""temperature_c"": 75.0,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 40.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Motor drawing current significantly above rated capacity."",
+    ""recommended_action"": ""Verify electrical supply and check for mechanical binding.""
+  },
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-05T08:00:00Z"",
+    ""temperature_c"": 65.0,
+    ""vibration_mm_s"": 2.0,
+    ""current_a"": 15.0,
+    ""sensor_drift_percent"": 12.0,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Significant calibration deviation detected in temperature transducer."",
+    ""recommended_action"": ""Recalibrate sensors or replace transducer unit.""
+  },
+  {
+    ""equipment_id"": ""COMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-06T08:00:00Z"",
+    ""temperature_c"": 105.0,
+    ""vibration_mm_s"": 15.5,
+    ""current_a"": 65.0,
+    ""sensor_drift_percent"": 9.0,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Multiple parameter failures indicating imminent mechanical breakdown."",
+    ""recommended_action"": ""Execute emergency shutdown and initiate full diagnostic overhaul.""
+  }
+]
+```"
+"Review the telemetry snapshot for a high-speed gearbox driving a conveyor system: the oil temperature has spiked to 88°C, vibration analysis reveals sidebands around the gear mesh frequency with an overall level of 6.0 mm/s, and the input current shows a harmonic distortion increase of 5%. The torque sensor indicates a transient slip event, and the displacement probe shows a drift of 2 microns. Using this data, generate a formal fault diagnosis entry that distinguishes between lubrication breakdown and tooth wear, assigns an appropriate criticality level, and prescribes a precise maintenance intervention to restore optimal power transmission efficiency.","```json
+{
+  ""equipment_id"": ""GBX-CONV-001"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2024-05-21T10:15:30Z"",
+  ""temperature_c"": 88.0,
+  ""vibration_mm_s"": 6.0,
+  ""current_a"": 42.5,
+  ""sensor_drift_percent"": 2.0,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Elevated oil temperature indicates lubrication breakdown, while gear mesh vibration sidebands suggest progressive tooth wear. Displacement sensor drift is also confirmed."",
+  ""recommended_action"": ""Immediate shutdown required. Perform oil spectrometry analysis to check for metallic debris, conduct a borescope inspection of the gear mesh, and replace lubricant and filters. Recalibrate displacement probes before restart to restore power transmission efficiency.""
+}
+```"
+"{""equipment_id"": ""MTR-4455-H"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T16:20:00Z"", ""temperature_c"": 74.5, ""vibration_mm_s"": 4.2, ""current_a"": 46.0, ""sensor_drift_percent"": 1.5, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Temperature has risen sharply to 74.5°C, approaching critical limits, potentially due to degraded insulation or cooling system failure."", ""recommended_action"": ""Reduce load immediately and inspect thermal protection systems; check for winding resistance anomalies.""}","{""equipment_id"": ""MTR-4455-H"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T16:20:00Z"", ""temperature_c"": 74.5, ""vibration_mm_s"": 2.1, ""current_a"": 46.0, ""sensor_drift_percent"": 1.5, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Temperature has risen sharply to 74.5°C, approaching critical limits, potentially due to degraded insulation or cooling system failure."", ""recommended_action"": ""Reduce load immediately and inspect thermal protection systems; check for winding resistance anomalies.""}"
+"Generate a single telemetry record for Equipment ID MCH-042, a centrifugal pump, timestamped 2023-10-27T14:30:00Z. The unit is experiencing a 'combined_fault' condition characterized by simultaneous overheating and excessive vibration. Ensure all sensor values (temperature, vibration, current, drift) are realistic for this specific dual-fault scenario, assign a 'critical' severity rating, provide a concise natural-language description of the anomalies, and recommend an immediate corrective action. Output the result as a strictly formatted JSON object containing only the required fields.","{
+  ""equipment_id"": ""MCH-042"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 118.4,
+  ""vibration_mm_s"": 24.6,
+  ""current_a"": 18.2,
+  ""sensor_drift_percent"": 4.1,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Unit exhibits critical thermal runaway at 118.4°C coupled with severe mechanical vibration exceeding 24 mm/s, indicating imminent bearing seizure and lubrication failure."",
+  ""recommended_action"": ""Execute immediate emergency shutdown, isolate power supply, and dispatch maintenance team for bearing replacement and lubrication system inspection before restart.""
+}"
+"{""equipment_id"": ""MOT-UO-001"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T09:12:33Z"", ""temperature_c"": 42.5, ""vibration_mm_s"": 2.1, ""current_a"": 8.4, ""sensor_drift_percent"": 0.3, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""All telemetry parameters are within standard operating ranges for a healthy Marathon Electric D396 induction motor running at approximately 30 Hz under no-load conditions."", ""recommended_action"": ""Continue routine monitoring; no immediate intervention required.""}","{""equipment_id"": ""MOT-UO-002"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T09:15:47Z"", ""temperature_c"": 89.2, ""vibration_mm_s"": 3.5, ""current_a"": 14.8, ""sensor_drift_percent"": 0.4, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Motor surface temperature significantly elevated indicating potential stator winding fault or cooling failure while operating under load."", ""recommended_action"": ""Immediately reduce load and inspect cooling systems and winding resistance before restarting.""}"
+"{""equipment_id"": ""MOT-UO-103"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T15:15:59Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 11.2, ""current_a"": 16.8, ""sensor_drift_percent"": 1.1, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Simultaneous detection of high temperature (82.4°C), severe vibration (11.2 mm/s), and overcurrent (16.8A), indicating a complex failure mode such as bowed rotor with accompanying winding damage under loaded conditions."", ""recommended_action"": ""Emergency shutdown required; do not restart. Conduct full teardown inspection focusing on rotor straightness, bearing integrity, and stator core condition.""}","{""equipment_id"": ""MOT-UO-103"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T15:15:59Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 11.2, ""current_a"": 16.8, ""sensor_drift_percent"": 1.1, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Simultaneous detection of high temperature (82.4°C), severe vibration (11.2 mm/s), and overcurrent (16.8A), indicating a complex failure mode such as bowed rotor with accompanying winding damage under loaded conditions."", ""recommended_action"": ""Emergency shutdown required; do not restart. Conduct full teardown inspection focusing on rotor straightness, bearing integrity, and stator core condition.""}"
+"For a dataset containing motor telemetry (vibration, temperature, and current) and structured fault metadata, I want to analyze the effectiveness of different corrective actions. Please describe how to construct a visualization that compares the 'Recovery Time' (time to return to normal parameters) across different fault categories, using the sensor readings as the baseline. How would you use a parallel coordinates plot to visualize the multi-dimensional sensor profiles of equipment that exhibited 'Combined Faults' compared to those with 'Single-Parameter Anomalies'?","[
+  {
+    ""equipment_id"": ""MTR-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:00:00Z"",
+    ""temperature_c"": 55.0,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 10.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""All parameters within operational baseline."",
+    ""recommended_action"": ""Continue routine monitoring.""
+  },
+  {
+    ""equipment_id"": ""PMP-002"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:05:00Z"",
+    ""temperature_c"": 98.2,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 12.8,
+    ""sensor_drift_percent"": 0.12,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Temperature exceeds safe operating limit."",
+    ""recommended_action"": ""Inspect cooling system and reduce load.""
+  },
+  {
+    ""equipment_id"": ""CMP-003"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T10:10:00Z"",
+    ""temperature_c"": 55.1,
+    ""vibration_mm_s"": 14.8,
+    ""current_a"": 13.2,
+    ""sensor_drift_percent"": 0.08,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Excessive mechanical vibration detected."",
+    ""recommended_action"": ""Perform mechanical alignment and check bearings.""
+  },
+  {
+    ""equipment_id"": ""GBX-004"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:15:00Z"",
+    ""temperature_c"": 62.4,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 28.7,
+    ""sensor_drift_percent"": 0.15,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw exceeds rated capacity."",
+    ""recommended_action"": ""Verify load requirements and inspect for internal friction.""
+  },
+  {
+    ""equipment_id"": ""MOT-005"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:20:00Z"",
+    ""temperature_c"": 45.0,
+    ""vibration_mm_s"": 1.5,
+    ""current_a"": 11.8,
+    ""sensor_drift_percent"": 7.4,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Sensor calibration deviates from baseline."",
+    ""recommended_action"": ""Recalibrate or replace sensor module.""
+  },
+  {
+    ""equipment_id"": ""PMP-006"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:25:00Z"",
+    ""temperature_c"": 92.1,
+    ""vibration_mm_s"": 12.3,
+    ""current_a"": 24.5,
+    ""sensor_drift_percent"": 8.0,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Multiple parameters exceeded safety limits."",
+    ""recommended_action"": ""Immediate emergency shutdown and comprehensive diagnostic.""
+  }
+]"
+"Generate a synthetic diagnostic dataset for training a machine learning model on rotating machinery failures. The output must consist of 6 detailed records covering motors, centrifugal pumps, and air compressors. Each record must strictly follow this schema: Equipment Type, Sensor Vector (Temperature, Vibration, Current, Drift), Fault Class, Severity Index (Low/Medium/Critical), Anomaly Narrative, and Remediation Protocol. The numerical sensor data must be realistic and correlated; for instance, a 'Critical' bearing fault in a compressor must show elevated temperature and high-frequency vibration signatures simultaneously, whereas a 'Low' severity electrical imbalance in a motor should primarily reflect current asymmetry with nominal thermal readings. Do not use external files; embed all data points directly in the response with clear distinctions between healthy baselines and specific failure modes.","```json
+[
+  {
+    ""equipment_id"": ""EQ-MTR-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 15.2,
+    ""sensor_drift_percent"": 0.1,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""All operating parameters are within nominal baseline ranges."",
+    ""recommended_action"": ""Continue standard scheduled maintenance.""
+  },
+  {
+    ""equipment_id"": ""EQ-PMP-001"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 95.8,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 18.4,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""medium"",
+    ""short_natural_language_fault_description"": ""Elevated temperature detected in the pump housing indicating cooling failure."",
+    ""recommended_action"": ""Inspect coolant levels and check for blockage in the heat exchanger.""
+  },
+  {
+    ""equipment_id"": ""EQ-CMP-001"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:30:00Z"",
+    ""temperature_c"": 58.2,
+    ""vibration_mm_s"": 18.5,
+    ""current_a"": 22.1,
+    ""sensor_drift_percent"": 0.2,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""High-amplitude vibration detected, suggesting shaft misalignment."",
+    ""recommended_action"": ""Perform laser alignment on the compressor drive shaft.""
+  },
+  {
+    ""equipment_id"": ""EQ-MTR-002"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:45:00Z"",
+    ""temperature_c"": 62.1,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 55.7,
+    ""sensor_drift_percent"": 0.4,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Current draw exceeds safety threshold, indicating a potential short circuit."",
+    ""recommended_action"": ""Immediate emergency shutdown and electrical insulation test.""
+  },
+  {
+    ""equipment_id"": ""EQ-PMP-002"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T09:00:00Z"",
+    ""temperature_c"": 44.0,
+    ""vibration_mm_s"": 1.5,
+    ""current_a"": 16.0,
+    ""sensor_drift_percent"": 12.4,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Sensor output is deviating from the calibrated baseline without mechanical failure."",
+    ""recommended_action"": ""Recalibrate the sensor array and check wiring integrity.""
+  },
+  {
+    ""equipment_id"": ""EQ-CMP-002"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T09:15:00Z"",
+    ""temperature_c"": 112.5,
+    ""vibration_mm_s"": 25.3,
+    ""current_a"": 38.9,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Simultaneous high temperature and vibration indicating catastrophic bearing failure."",
+    ""recommended_action"": ""Replace bearing assembly and inspect shaft for scoring.""
+  }
+]
+```"
+"Generate a telemetry log entry for Gearbox GB-402 showing a combined fault condition with high severity. The entry must include realistic sensor readings for temperature, vibration, current, and drift, along with a natural-language description of the anomalies and a specific recommended corrective action. Output the result as a single structured JSON object containing the fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, short natural-language fault description, and recommended_action.","{
+  ""equipment_id"": ""GB-402"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-11-14T09:42:18Z"",
+  ""temperature_c"": 118.4,
+  ""vibration_mm_s"": 14.2,
+  ""current_a"": 28.5,
+  ""sensor_drift_percent"": 8.7,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Simultaneous detection of excessive housing temperature, severe mechanical vibration, elevated motor current draw, and significant sensor calibration drift indicating imminent bearing failure and lubrication breakdown."",
+  ""recommended_action"": ""Execute immediate emergency shutdown, isolate power source, and dispatch maintenance team for bearing replacement and oil analysis. Do not restart until full diagnostic overhaul is completed.""
+}"
+"A Planetary Gearbox is reporting the following telemetry: [Oil Temperature: 82°C, Vibration (Radial): 15.2 mm/s, Vibration (Axial): 3.1 mm/s, Current Draw: 45A, Sensor Drift: 0.0%]. Given that the radial vibration is significantly above the threshold while axial vibration and current remain near nominal, diagnose the specific fault (e.g., gear pitting, bearing wear, or lubrication failure). Include a severity rating, a description of the anomaly, and the recommended corrective action.","```json
+{
+  ""equipment_id"": ""GB-PLAN-7742"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 82,
+  ""vibration_mm_s"": 15.2,
+  ""current_a"": 45,
+  ""sensor_drift_percent"": 0.0,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""High radial vibration detected while axial vibration and current remain nominal, indicating localized mechanical wear such as gear pitting or bearing degradation."",
+  ""recommended_action"": ""Schedule immediate borescope inspection of planetary gear teeth and bearing race integrity, and check lubrication quality.""
+}
+```"
+"Generate a telemetry log entry for Asset ID MCH_003 (Induction Motor) covering the current shift. The unit is exhibiting combined fault symptoms: elevated temperature and abnormal vibration. Output a single structured record containing equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, a short natural-language description of the anomalies, and the recommended corrective action. Ensure parameter values are realistic for a combined fault scenario and adhere to Plant Floor Protocol 7 standards.","{""equipment_id"": ""MCH_003"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-10-27T14:35:00Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 12.4, ""current_a"": 45.2, ""sensor_drift_percent"": 1.8, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short natural-language fault description"": ""Motor casing temperature exceeds 95°C while vibration levels reach 12.4 mm/s, indicating potential bearing failure coupled with cooling system inefficiency."", ""recommended_action"": ""Immediate shutdown required. Isolate power source, inspect bearing assembly for wear, and verify coolant flow rates before restart.""}"
+"{""equipment_id"": ""MTR-9931-F"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T08:00:00Z"", ""temperature_c"": 48.0, ""vibration_mm_s"": 1.9, ""current_a"": 40.1, ""sensor_drift_percent"": 0.4, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""All telemetry parameters are within safe operating ranges; temperature, vibration, and current reflect standard loaded operation."", ""recommended_action"": ""No action required; continue routine monthly monitoring schedule.""}","{""equipment_id"": ""MTR-9931-F"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T08:00:00Z"", ""temperature_c"": 48.0, ""vibration_mm_s"": 1.9, ""current_a"": 40.1, ""sensor_drift_percent"": 0.4, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""All telemetry parameters are within safe operating ranges; temperature, vibration, and current reflect standard loaded operation."", ""recommended_action"": ""No action required; continue routine monthly monitoring schedule.""}"
+"Act as a lead machine learning engineer optimizing decision tree ensembles for large-scale industrial telemetry. I have a dataset containing logs for motors, pumps, compressors, and gearboxes, where each record includes numerical sensor readings (temperature, vibration, current, sensor drift), structured fault metadata, severity ratings, natural-language anomaly descriptions, and recommended corrective actions. The data maintains realistic consistency between sensor values and specific fault categories, distinguishing clearly between normal operation, single-parameter anomalies, and combined faults. Propose a feature engineering strategy that maximizes the information gain for splitting nodes when distinguishing between early-stage drift and catastrophic combined faults, and describe how you would visualize the resulting decision boundaries to validate the model's ability to separate these complex classes.","```json
+[
+  {
+    ""equipment_id"": ""MTR-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 12.1,
+    ""sensor_drift_percent"": 0.05,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""All parameters within nominal operating range."",
+    ""recommended_action"": ""Continue routine monitoring.""
+  },
+  {
+    ""equipment_id"": ""PMP-002"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:05:00Z"",
+    ""temperature_c"": 95.4,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 18.2,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""medium"",
+    ""short_natural_language_fault_description"": ""Temperature exceeding safe threshold for lubrication."",
+    ""recommended_action"": ""Inspect cooling systems and check lubricant levels.""
+  },
+  {
+    ""equipment_id"": ""CMP-003"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T10:10:00Z"",
+    ""temperature_c"": 70.0,
+    ""vibration_mm_s"": 14.5,
+    ""current_a"": 25.0,
+    ""sensor_drift_percent"": 1.0,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""High frequency oscillation indicating bearing wear."",
+    ""recommended_action"": ""Schedule immediate vibration analysis and bearing replacement.""
+  },
+  {
+    ""equipment_id"": ""GBX-004"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:15:00Z"",
+    ""temperature_c"": 65.0,
+    ""vibration_mm_s"": 4.0,
+    ""current_a"": 85.0,
+    ""sensor_drift_percent"": 0.6,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Current draw exceeds rated capacity by 20 percent."",
+    ""recommended_action"": ""Check for mechanical binding or electrical short circuits.""
+  },
+  {
+    ""equipment_id"": ""MTR-005"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:20:00Z"",
+    ""temperature_c"": 46.1,
+    ""vibration_mm_s"": 2.0,
+    ""current_a"": 13.0,
+    ""sensor_drift_percent"": 8.5,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Sensor calibration deviation detected without physical anomaly."",
+    ""recommended_action"": ""Recalibrate sensor array and verify signal integrity.""
+  },
+  {
+    ""equipment_id"": ""PMP-006"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:25:00Z"",
+    ""temperature_c"": 115.0,
+    ""vibration_mm_s"": 18.0,
+    ""current_a"": 95.0,
+    ""sensor_drift_percent"": 12.0,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Catastrophic failure: simultaneous thermal, mechanical, and electrical spikes."",
+    ""recommended_action"": ""Immediate emergency shutdown and full system overhaul.""
+  }
+]
+```"
+"Generate a predictive maintenance telemetry record for equipment ID 'MCH_049', a centrifugal pump exhibiting signs of combined mechanical and electrical stress. The output must be a single structured data object containing the equipment ID, type, current timestamp, sensor readings (temperature in °C, vibration in mm/s, current in A, and sensor drift %), a fault label indicating a combined fault, a severity rating of 'critical', a concise natural-language description of the anomalies, and a specific recommended corrective action. Ensure all numerical values are realistic for a pump suffering from simultaneous bearing failure and winding insulation breakdown.","{
+  ""equipment_id"": ""MCH_049"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:32:18Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 18.2,
+  ""current_a"": 42.8,
+  ""sensor_drift_percent"": 4.1,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Excessive vibration and temperature spikes indicate severe bearing degradation, concurrent with elevated current draw suggesting winding insulation failure."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process flow and schedule urgent replacement of bearing assembly and motor stator inspection.""
+}"
+"Generate a single predictive maintenance telemetry record for gearbox unit GB-704 showing a combined fault condition. The entry must include the equipment ID, type, current timestamp, sensor readings for temperature, vibration, current, and drift, along with the fault label, severity rating, a concise natural-language description of the anomalies, and the specific recommended corrective action. Ensure the numerical values realistically reflect a critical combined failure mode.","{
+  ""equipment_id"": ""GB-704"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-11-14T09:42:18Z"",
+  ""temperature_c"": 98.4,
+  ""vibration_mm_s"": 14.2,
+  ""current_a"": 112.5,
+  ""sensor_drift_percent"": 8.7,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Severe thermal runaway detected alongside excessive vibration signatures and significant current draw, compounded by high sensor drift indicating potential transducer failure."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate unit GB-704, dispatch maintenance team for full bearing and gear inspection, and replace faulty temperature and vibration sensors before restart authorization.""
+}"
+"Generate a telemetry log entry for a centrifugal pump (ID: PMP-402) exhibiting signs of bearing wear. The data should reflect a 'vibration' fault with high severity, including realistic sensor readings for temperature, vibration, current, and drift, along with a concise diagnostic description and the recommended maintenance action.","{
+  ""equipment_id"": ""PMP-402"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 78.4,
+  ""vibration_mm_s"": 12.8,
+  ""current_a"": 14.2,
+  ""sensor_drift_percent"": 0.4,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""high"",
+  ""short_natural_language_fault_description"": ""Vibration levels significantly exceed ISO 10816 thresholds for Group 2 machinery, indicating probable bearing degradation or misalignment."",
+  ""recommended_action"": ""Schedule immediate shutdown for bearing inspection and shaft alignment verification. Replace bearings if pitting or spalling is confirmed.""
+}"
+"Generate a telemetry log entry for Gearbox unit GB-409 recorded at 2023-11-14T08:45:00Z showing a combined fault condition. The output must be a single structured record containing equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, a short natural-language description of the anomalies, and the recommended_action. Ensure sensor values are realistically elevated to reflect simultaneous overheating and excessive vibration.","{""equipment_id"": ""GB-409"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-11-14T08:45:00Z"", ""temperature_c"": 112.4, ""vibration_mm_s"": 18.7, ""current_a"": 24.1, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Unit exhibits severe thermal runaway accompanied by high-frequency vibration spikes, indicating potential bearing seizure and lubrication failure."", ""recommended_action"": ""Execute immediate emergency shutdown. Isolate power source and dispatch maintenance team for bearing replacement and oil system flush. Do not restart until full mechanical inspection is completed.""}"
+"Analyze the following operational data from a centrifugal pump system: the vibration spectrum shows a dominant peak at 2x running speed with an amplitude of 7.5 mm/s, while discharge pressure has dropped by 15% and motor current is fluctuating irregularly between 28A and 32A. The bearing temperature is elevated at 82°C, and the accelerometer exhibits a positive drift of 0.3 mm/s over the last hour. Construct a comprehensive diagnostic record that correlates these acoustic and mechanical signatures to a specific misalignment or cavitation fault, providing a severity assessment and a step-by-step remediation plan that prioritizes minimizing acoustic distress and mechanical wear.","```json
+[
+  {
+    ""equipment_id"": ""PUMP-CENT-042"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T14:30:00Z"",
+    ""temperature_c"": 82.0,
+    ""vibration_mm_s"": 7.5,
+    ""current_a"": 30.0,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Combined mechanical misalignment and cavitation indicated by a 2x running speed vibration peak, 15% discharge pressure drop, elevated bearing temperature, and irregular current draw with minor sensor drift."",
+    ""recommended_action"": ""1. Isolate pump immediately to prevent catastrophic bearing failure. 2. Perform laser shaft alignment to correct the 2x vibration signature. 3. Inspect suction line for restrictions causing cavitation and verify NPSH margins. 4. Recalibrate or replace the accelerometer to correct sensor drift. 5. Inspect impeller and bearings for damage before restart.""
+  }
+]
+```"
+"Generate a telemetry log entry for Gearbox GB-204 indicating a combined fault condition with high severity. Include realistic sensor readings for temperature, vibration, current, and drift, along with a concise natural-language description of the anomalies and the specific recommended corrective action.","{
+  ""equipment_id"": ""GB-204"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 98.4,
+  ""vibration_mm_s"": 18.2,
+  ""current_a"": 42.5,
+  ""sensor_drift_percent"": 8.7,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short_natural_language_fault_description"": ""Simultaneous detection of excessive thermal rise, severe mechanical vibration, elevated motor current draw, and significant sensor calibration drift."",
+  ""recommended_action"": ""Execute immediate controlled shutdown, isolate power supply, and dispatch maintenance team for comprehensive bearing inspection and sensor recalibration.""
+}"
+"Generate a telemetry log entry for equipment ID MCH_034, identified as a motor, capturing the sensor readings and fault diagnosis for an overheat event detected at 2023-10-27T14:30:00Z. The record must include temperature, vibration, current, and sensor drift values consistent with an overheat fault, along with the severity rating, a concise natural-language description of the anomaly, and the specific recommended corrective action.","{""equipment_id"": ""MCH_034"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-10-27T14:30:00Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 4.2, ""current_a"": 12.1, ""sensor_drift_percent"": 0.8, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short_natural_language_fault_description"": ""Motor winding temperature exceeded safe operating limits while vibration and current remained within nominal ranges."", ""recommended_action"": ""Immediately shut down the motor to prevent insulation failure, allow cooling, and inspect ventilation pathways for blockages.""}"
+"Consider a three-phase induction motor where the telemetry log indicates a steady-state current draw of 42A against a rated 35A, accompanied by a winding temperature rise to 95°C and vibration levels of 4.2 mm/s at 1x running speed. The sensor drift is negligible. Based on these specific parameter anomalies, formulate a structured fault diagnosis that identifies the likely root cause, assigns a severity rating, and outlines the immediate corrective action required to prevent insulation failure, explaining the relationship between the excessive current and the thermal overload in a manner suitable for a junior engineering student.","```json
+{
+  ""equipment_id"": ""MOT-3PH-001"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 95.0,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 42.0,
+  ""sensor_drift_percent"": 0.1,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""The motor is drawing 120% of its rated current (42A vs 35A), causing a thermal overload at 95°C. For a junior engineering student: this occurs because power loss from Joule heating follows P=I²R, meaning heat generation increases quadratically as current rises. The generated heat exceeds the motor's thermal dissipation capacity, rapidly degrading winding insulation. Concurrent 1x running speed vibration at 4.2 mm/s indicates a likely mechanical binding or load imbalance driving the overcurrent."",
+  ""recommended_action"": ""Immediately reduce the mechanical load to bring current within rated limits. Inspect the drive coupling for mechanical binding, verify phase voltage balance, and check bearing friction to prevent permanent insulation failure.""
+}
+```"
+"Generate a telemetry log entry for a centrifugal pump showing a combined fault condition with high severity. Include realistic sensor readings for temperature, vibration, current, and drift, along with a concise description of the anomalies and the immediate corrective action required.","{""equipment_id"": ""PMP-402-B"", ""equipment_type"": ""pump"", ""timestamp"": ""2023-10-15T14:32:18Z"", ""temperature_c"": 92.4, ""vibration_mm_s"": 18.7, ""current_a"": 45.2, ""sensor_drift_percent"": 4.8, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Simultaneous detection of excessive bearing temperature, severe vibration indicating cavitation or misalignment, and motor overcurrent. Sensor drift suggests potential calibration loss on the primary vibration transducer."", ""recommended_action"": ""Execute immediate emergency shutdown to prevent catastrophic bearing failure. Isolate pump from process flow, lockout/tagout energy sources, and dispatch reliability team for full vibration analysis and bearing inspection before restart.""}"
+"Generate a telemetry log entry for Gearbox unit GB-404 showing a combined fault condition with high severity. The record must include realistic sensor readings for temperature, vibration, current, and drift, along with the specific fault label, a concise natural-language description of the anomalies, and the recommended corrective action.","{
+  ""equipment_id"": ""GB-404"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-10-27T14:32:18Z"",
+  ""temperature_c"": 98.4,
+  ""vibration_mm_s"": 12.7,
+  ""current_a"": 18.2,
+  ""sensor_drift_percent"": 4.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short_natural_language_fault_description"": ""Simultaneous detection of excessive operating temperature, severe vibration levels, elevated current draw, and significant sensor calibration drift indicating imminent mechanical failure."",
+  ""recommended_action"": ""Execute immediate emergency shutdown, isolate power supply, and dispatch maintenance team for bearing inspection and sensor recalibration.""
+}"
+"{""equipment_id"": ""MTR-250LUD-01"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 72.0, ""vibration_mm_s"": 1.3, ""current_a"": 610.5, ""sensor_drift_percent"": 0.4, ""fault_label"": ""overcurrent"", ""severity"": ""high"", ""short natural-language fault description"": ""Current draw spiked to 610.5 A, exceeding rated capacity for the motor load. Temperature and vibration remain nominal, suggesting an electrical supply issue or winding fault rather than mechanical binding."", ""recommended_action"": ""Isolate motor and inspect electrical connections and windings. Verify load requirements against motor rating.""}","equipment_id: MTR-250LUD-01
+equipment_type: motor
+timestamp: 2006-04-15T14:30:00Z
+temperature_c: 72.0
+vibration_mm_s: 1.3
+current_a: 610.5
+sensor_drift_percent: 0.4
+fault_label: overcurrent
+severity: high
+short natural-language fault description: Current draw spiked to 610.5 A, exceeding rated capacity for the motor load. Temperature and vibration remain nominal, suggesting an electrical supply issue or winding fault rather than mechanical binding.
+recommended_action: Isolate motor and inspect electrical connections and windings. Verify load requirements against motor rating."
+"{""equipment_id"": ""MOT-UO-029"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T13:05:44Z"", ""temperature_c"": 61.0, ""vibration_mm_s"": 4.2, ""current_a"": 18.5, ""sensor_drift_percent"": 0.6, ""fault_label"": ""overcurrent"", ""severity"": ""high"", ""short natural-language fault description"": ""Current draw has spiked to 18.5A, well above the rated capacity for a 3HP motor, suggesting a stator winding fault, voltage unbalance, or single-phasing condition."", ""recommended_action"": ""Disconnect power immediately; verify three-phase voltage balance and inspect stator windings for short circuits or ground faults.""}","{""equipment_id"": ""MOT-UO-029"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T13:05:44Z"", ""temperature_c"": 61.0, ""vibration_mm_s"": 4.2, ""current_a"": 18.5, ""sensor_drift_percent"": 0.6, ""fault_label"": ""overcurrent"", ""severity"": ""high"", ""short natural-language fault description"": ""Current draw has spiked to 18.5A, well above the rated capacity for a 3HP motor, suggesting a stator winding fault, voltage unbalance, or single-phasing condition."", ""recommended_action"": ""Disconnect power immediately; verify three-phase voltage balance and inspect stator windings for short circuits or ground faults.""}"
+"Generate a telemetry log entry for a centrifugal pump (ID: PUMP-404) exhibiting a combined fault condition involving both excessive vibration and overheating. The record must include the timestamp, sensor readings for temperature, vibration, current, and sensor drift, along with the appropriate fault label, severity rating, a concise natural-language description of the anomalies, and the recommended corrective action. Ensure the numerical values realistically reflect a critical combined fault scenario.","{
+  ""equipment_id"": ""PUMP-404"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 18.2,
+  ""current_a"": 42.1,
+  ""sensor_drift_percent"": 1.2,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Severe bearing failure detected causing excessive vibration (18.2 mm/s) and rapid temperature rise to 98.5°C, indicating imminent seizure risk."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process, lockout/tagout energy sources, and dispatch maintenance team for bearing assembly replacement and shaft alignment verification.""
+}"
+"Produce a high-fidelity simulation of industrial equipment telemetry logs designed to train diagnostic AI models on mechanical failures. Generate 5 comprehensive records for varying equipment types (including gearboxes and pumps) that map specific sensor readings (Temperature, Vibration, Current, Drift) to defined fault states. Each record must be internally consistent, ensuring that the magnitude of sensor drift and vibration aligns logically with the assigned severity rating and the natural language description of the anomaly. Include a mix of scenarios: one representing nominal operation, two showing isolated single-parameter faults (e.g., only current spike), and two demonstrating compound failures (e.g., thermal runaway coupled with vibration resonance). Conclude each record with a prescriptive maintenance action. All data must be generated inline without reference to external tables or prior context.","```json
+[
+  {
+    ""equipment_id"": ""MTR-001-A"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 45.2,
+    ""vibration_mm_s"": 1.4,
+    ""current_a"": 15.4,
+    ""sensor_drift_percent"": 0.2,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""All parameters within nominal operating ranges; equipment functioning correctly."",
+    ""recommended_action"": ""Continue standard monitoring schedule; no immediate intervention required.""
+  },
+  {
+    ""equipment_id"": ""PMP-004-B"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 52.8,
+    ""vibration_mm_s"": 2.8,
+    ""current_a"": 82.3,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw significantly exceeds rated capacity while temperature and vibration remain stable."",
+    ""recommended_action"": ""Inspect electrical supply and motor windings for impedance issues; check for mechanical binding or impeller blockage.""
+  },
+  {
+    ""equipment_id"": ""GBX-002-C"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:30:00Z"",
+    ""temperature_c"": 68.5,
+    ""vibration_mm_s"": 14.2,
+    ""current_a"": 12.0,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Excessive vibration detected indicating potential bearing wear or misalignment; thermal and electrical readings normal."",
+    ""recommended_action"": ""Schedule immediate vibration analysis and lubrication inspection; prepare for bearing replacement.""
+  },
+  {
+    ""equipment_id"": ""CMP-003-D"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:45:00Z"",
+    ""temperature_c"": 112.8,
+    ""vibration_mm_s"": 21.5,
+    ""current_a"": 42.0,
+    ""sensor_drift_percent"": 1.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Thermal runaway coupled with severe vibration resonance; multiple system failures imminent."",
+    ""recommended_action"": ""Execute emergency shutdown immediately; isolate equipment for comprehensive mechanical and thermal inspection.""
+  },
+  {
+    ""equipment_id"": ""GBX-005-E"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T09:00:00Z"",
+    ""temperature_c"": 76.0,
+    ""vibration_mm_s"": 3.5,
+    ""current_a"": 15.0,
+    ""sensor_drift_percent"": 8.4,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""High sensor drift causing telemetry unreliability and control errors leading to elevated temperature."",
+    ""recommended_action"": ""Recalibrate all onboard sensors against manual gauges and verify thermal management system response.""
+  }
+]
+```"
+"I have a telemetry dataset for industrial gearboxes containing sensor readings for vibration (mm/s), temperature (°C), and current (A), along with fault labels like 'Bearing Wear' and 'Lubrication Failure'. I want to build a diagnostic model to distinguish between these faults. Please provide a Python code snippet using Matplotlib and Seaborn to create a multi-panel visualization that compares the distribution of vibration and temperature for 'Normal' vs 'Bearing Wear' equipment, and explain how a t-SNE plot could be used to visualize the high-dimensional sensor drift patterns to identify clusters of similar fault severities.","```json
+[
+  {
+    ""equipment_id"": ""GB-101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 45.0,
+    ""vibration_mm_s"": 1.5,
+    ""current_a"": 12.0,
+    ""sensor_drift_percent"": 0.2,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Operation within standard parameters"",
+    ""recommended_action"": ""Continue routine monitoring""
+  },
+  {
+    ""equipment_id"": ""GB-102"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:05:00Z"",
+    ""temperature_c"": 98.0,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 14.5,
+    ""sensor_drift_percent"": 0.4,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Temperature exceeds safe operating limit"",
+    ""recommended_action"": ""Check cooling system and lubrication""
+  },
+  {
+    ""equipment_id"": ""GB-103"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:10:00Z"",
+    ""temperature_c"": 48.0,
+    ""vibration_mm_s"": 12.5,
+    ""current_a"": 13.0,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Excessive vibration detected in gears"",
+    ""recommended_action"": ""Inspect for bearing wear or misalignment""
+  },
+  {
+    ""equipment_id"": ""GB-104"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 50.0,
+    ""vibration_mm_s"": 2.0,
+    ""current_a"": 35.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Current draw exceeds rated capacity"",
+    ""recommended_action"": ""Verify load conditions and check for mechanical binding""
+  },
+  {
+    ""equipment_id"": ""GB-105"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:20:00Z"",
+    ""temperature_c"": 46.0,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 12.5,
+    ""sensor_drift_percent"": 8.5,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Sensor calibration deviation detected"",
+    ""recommended_action"": ""Recalibrate telemetry sensors""
+  },
+  {
+    ""equipment_id"": ""GB-106"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:25:00Z"",
+    ""temperature_c"": 92.0,
+    ""vibration_mm_s"": 11.0,
+    ""current_a"": 32.0,
+    ""sensor_drift_percent"": 5.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Multiple critical thresholds exceeded"",
+    ""recommended_action"": ""Immediate shutdown and full inspection required""
+  }
+]
+```"
+"As a specialist in high-dimensional machine learning and dimensionality reduction, I am working with a rich industrial telemetry dataset covering motors, pumps, compressors, and gearboxes. The data includes four key sensor dimensions (temperature, vibration, current, drift) mapped to structured fault metadata, severity ratings, natural-language anomaly descriptions, and corrective actions, with realistic internal consistency across normal, single-fault, and combined-fault states. The challenge is that the combined fault states create a complex, non-linear manifold that obscures the root cause. Recommend a dimensionality reduction pipeline (e.g., utilizing PCA followed by t-SNE or UMAP) to disentangle these overlapping fault signatures. Explain how you would visualize the reduced dimensions to highlight the trajectory of an equipment unit as it degrades from a normal state through a single-parameter anomaly into a severe combined fault, ensuring the visual output aligns with the provided severity ratings.","```json
+[
+  {
+    ""equipment_id"": ""EQ-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 12.1,
+    ""sensor_drift_percent"": 0.05,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""All operational parameters within standard baseline ranges."",
+    ""recommended_action"": ""Continue routine monitoring; no intervention required.""
+  },
+  {
+    ""equipment_id"": ""EQ-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:30:00Z"",
+    ""temperature_c"": 96.8,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 16.1,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Operating temperature exceeds safe threshold while other metrics remain stable."",
+    ""recommended_action"": ""Inspect cooling systems and reduce load to prevent thermal damage.""
+  },
+  {
+    ""equipment_id"": ""EQ-002"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T09:15:00Z"",
+    ""temperature_c"": 68.0,
+    ""vibration_mm_s"": 8.4,
+    ""current_a"": 12.5,
+    ""sensor_drift_percent"": 1.2,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Excessive mechanical vibration detected indicating potential bearing wear or imbalance."",
+    ""recommended_action"": ""Schedule vibration analysis and inspect bearing assemblies.""
+  },
+  {
+    ""equipment_id"": ""EQ-003"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T09:45:00Z"",
+    ""temperature_c"": 72.3,
+    ""vibration_mm_s"": 3.0,
+    ""current_a"": 34.8,
+    ""sensor_drift_percent"": 0.6,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw significantly exceeds nominal rating suggesting electrical overload."",
+    ""recommended_action"": ""Check power supply stability and inspect motor windings for shorts.""
+  },
+  {
+    ""equipment_id"": ""EQ-004"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:00:00Z"",
+    ""temperature_c"": 61.5,
+    ""vibration_mm_s"": 2.0,
+    ""current_a"": 14.9,
+    ""sensor_drift_percent"": 7.5,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Sensor calibration deviation detected despite normal physical operating conditions."",
+    ""recommended_action"": ""Recalibrate sensors and verify signal integrity before trusting data.""
+  },
+  {
+    ""equipment_id"": ""EQ-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T12:00:00Z"",
+    ""temperature_c"": 108.5,
+    ""vibration_mm_s"": 9.2,
+    ""current_a"": 37.5,
+    ""sensor_drift_percent"": 6.8,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Simultaneous elevation in temperature, vibration, current, and sensor drift indicating systemic failure."",
+    ""recommended_action"": ""Immediate shutdown required; isolate unit for comprehensive multi-sensor root cause analysis.""
+  }
+]
+```"
+"Generate a single telemetry log entry for asset MCH-042, a centrifugal pump, exhibiting a critical overcurrent fault. Include the equipment ID, type, current timestamp, realistic sensor readings for temperature, vibration, current, and drift, the specific fault label, severity rating, a concise natural-language description of the anomaly, and the recommended corrective action.","{
+  ""equipment_id"": ""MCH-042"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:32:18Z"",
+  ""temperature_c"": 88.4,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 145.8,
+  ""sensor_drift_percent"": 1.1,
+  ""fault_label"": ""overcurrent"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Current draw exceeds rated capacity by 28% while temperature and vibration remain within nominal operational bands, indicating potential winding insulation failure or mechanical binding."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate power supply and schedule urgent motor winding resistance test and impeller clearance inspection before restart.""
+}"
+"Generate a critical shift anomaly record for Machine ID MCH-008, a compressor unit currently flagged during Shift 3. Approximately 5 hours into the shift, telemetry indicated an urgent equipment check was required due to production delays. Format the output as a structured log entry including the specific fault label, severity, parameter anomalies, and the recommended corrective action based on these conditions.","{
+  ""equipment_id"": ""MCH-008"",
+  ""equipment_type"": ""compressor"",
+  ""timestamp"": ""2023-10-27T14:00:00Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 12.4,
+  ""current_a"": 45.2,
+  ""sensor_drift_percent"": 1.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Compressor MCH-008 exhibits simultaneous excessive vibration and elevated operating temperature, indicating imminent bearing failure and lubrication breakdown."",
+  ""recommended_action"": ""Execute immediate emergency shutdown, isolate power supply, and dispatch Level 3 maintenance team for bearing replacement and oil system flush.""
+}"
+"Construct a validated telemetry log dataset for mechanical engineering fault diagnosis involving 4 different industrial assets: a hydraulic pump, a steam turbine gearbox, an induction motor, and a reciprocating compressor. For each asset, generate a unique fault scenario that pairs precise numerical sensor outputs (Temperature, Vibration, Current, Sensor Drift) with a diagnostic conclusion. The data must exhibit physical realism: ensure that combined faults (e.g., lubrication failure leading to overheating and increased friction) result in coherent multi-sensor deviations. Each entry must include a severity rating (1-10), a short descriptive paragraph analyzing the parameter anomalies as if written by a reliability engineer, and a step-by-step corrective action plan. The final output should be a self-contained list of records suitable for immediate ingestion into a predictive maintenance algorithm.","```json
+[
+  {
+    ""equipment_id"": ""PUMP-HYD-001"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 105.4,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 18.5,
+    ""sensor_drift_percent"": 0.2,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Fluid temperature exceeds operational threshold due to suspected cooling system failure or internal leakage, while vibration and electrical parameters remain stable."",
+    ""recommended_action"": ""Inspect coolant levels, verify heat exchanger functionality, and check for internal seal leakage.""
+  },
+  {
+    ""equipment_id"": ""GBX-STM-002"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:16:00Z"",
+    ""temperature_c"": 55.2,
+    ""vibration_mm_s"": 14.8,
+    ""current_a"": 30.0,
+    ""sensor_drift_percent"": 0.1,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""High amplitude vibration detected on the input shaft suggesting significant gear misalignment or tooth wear, without affecting thermal metrics."",
+    ""recommended_action"": ""Perform immediate borescope inspection of gear teeth, analyze lubrication oil for metallic debris, and check shaft alignment.""
+  },
+  {
+    ""equipment_id"": ""MTR-IND-003"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:17:00Z"",
+    ""temperature_c"": 72.1,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 145.0,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short_natural_language_fault_description"": ""Current draw exceeds rated capacity by 25% indicating electrical overload or a stator winding fault, with temperature and vibration within limits."",
+    ""recommended_action"": ""Verify mechanical load requirements, check voltage supply stability, and perform a winding insulation resistance test.""
+  },
+  {
+    ""equipment_id"": ""CMP-REC-004"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:18:00Z"",
+    ""temperature_c"": 118.2,
+    ""vibration_mm_s"": 18.5,
+    ""current_a"": 110.0,
+    ""sensor_drift_percent"": 0.4,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short_natural_language_fault_description"": ""Simultaneous temperature, vibration, and current spikes indicate catastrophic bearing failure leading to severe mechanical binding and increased friction."",
+    ""recommended_action"": ""Execute emergency shutdown sequence, isolate equipment, and replace main drive bearings immediately.""
+  },
+  {
+    ""equipment_id"": ""MTR-IND-005"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:19:00Z"",
+    ""temperature_c"": 52.0,
+    ""vibration_mm_s"": 1.1,
+    ""current_a"": 16.0,
+    ""sensor_drift_percent"": 8.7,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""Telemetry indicates significant signal deviation from baseline without corresponding physical anomalies in temperature or vibration."",
+    ""recommended_action"": ""Recalibrate all associated sensors, check wiring for electromagnetic interference, and verify signal integrity.""
+  },
+  {
+    ""equipment_id"": ""GBX-STM-006"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:20:00Z"",
+    ""temperature_c"": 48.0,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 28.0,
+    ""sensor_drift_percent"": 0.1,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short_natural_language_fault_description"": ""All sensor parameters are within nominal operational limits indicating a healthy asset condition."",
+    ""recommended_action"": ""Continue routine scheduled monitoring with no immediate intervention required.""
+  }
+]
+```"
+"Analyze the following telemetry log for a high-pressure centrifugal pump: Temperature: 82°C (Limit: 70°C), Vibration (Radial): 7.2 mm/s, Vibration (Axial): 2.1 mm/s, Motor Current: 14.5A (Nominal: 12A), Sensor Drift: +0.4%. The system reports a severity rating of 'High'. Based on the high radial vibration and elevated temperature, diagnose the specific mechanical fault and provide a detailed corrective action plan to prevent shaft misalignment or impeller damage.","```json
+{
+  ""equipment_id"": ""PUMP-HP-001"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2024-05-21T14:30:00Z"",
+  ""temperature_c"": 82,
+  ""vibration_mm_s"": 7.2,
+  ""current_a"": 14.5,
+  ""sensor_drift_percent"": 0.4,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""Shaft misalignment causing elevated radial vibration, frictional overheating, and motor overcurrent."",
+  ""recommended_action"": ""1. Immediate shutdown to prevent impeller damage. 2. Perform laser shaft alignment check. 3. Inspect bearings for wear due to vibration. 4. Verify coupling condition. 5. Recalibrate temperature sensor to account for 0.4% drift. 6. Restart and monitor current draw against nominal 12A baseline.""
+}
+```"
+"Generate a telemetry log entry for a centrifugal pump exhibiting a combined fault condition involving both excessive vibration and overheating. The record must include the equipment ID, timestamp, sensor readings for temperature, vibration, current, and sensor drift, along with the fault label, severity rating, a natural language description of the anomalies, and the recommended corrective action.","{""equipment_id"": ""PUMP-402-B"", ""equipment_type"": ""pump"", ""timestamp"": ""2023-11-14T09:42:15Z"", ""temperature_c"": 94.5, ""vibration_mm_s"": 18.2, ""current_a"": 42.1, ""sensor_drift_percent"": 1.8, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Unit is experiencing severe mechanical imbalance indicated by vibration levels exceeding 18 mm/s, concurrent with bearing friction causing rapid temperature rise to 94.5°C. Current draw is elevated due to increased mechanical load."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process flow, lock out power source, and schedule urgent disassembly for bearing replacement and impeller balancing inspection.""}"
+"Generate a standardized telemetry log entry for Gearbox unit GB-402 recorded at 2023-11-14T09:45:00Z. The sensors indicate a combined fault scenario with temperature at 92.5°C, vibration at 14.2 mm/s, current draw at 18.5A, and a sensor drift of 6.8%. Please format the output as a structured record including the equipment ID, type, timestamp, all four sensor values, the appropriate fault label, a severity rating, a concise natural-language description of the anomalies, and the recommended corrective action.","{""equipment_id"": ""GB-402"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-11-14T09:45:00Z"", ""temperature_c"": 92.5, ""vibration_mm_s"": 14.2, ""current_a"": 18.5, ""sensor_drift_percent"": 6.8, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Simultaneous detection of critical overheating, excessive vibration, overcurrent conditions, and significant sensor calibration drift indicating imminent mechanical failure."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate unit GB-402, lockout/tagout energy sources, and dispatch senior maintenance team for full gearbox teardown inspection and sensor recalibration.""}"
+"{""equipment_id"": ""MOT-UO-074"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T12:40:33Z"", ""temperature_c"": 58.5, ""vibration_mm_s"": 9.6, ""current_a"": 9.2, ""sensor_drift_percent"": 0.7, ""fault_label"": ""vibration"", ""severity"": ""high"", ""short natural-language fault description"": ""Elevated vibration levels of 9.6 mm/s observed during variable speed decrease from 60 Hz to 30 Hz, suggestive of faulty bearings or resonance issues in the shaft assembly."", ""recommended_action"": ""Schedule maintenance window to replace bearings and inspect shaft for wear patterns; monitor vibration trends closely until repair.""}","{""equipment_id"": ""MOT-UO-074"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T12:40:33Z"", ""temperature_c"": 58.5, ""vibration_mm_s"": 9.6, ""current_a"": 9.2, ""sensor_drift_percent"": 0.7, ""fault_label"": ""vibration"", ""severity"": ""high"", ""short natural-language fault description"": ""Elevated vibration levels of 9.6 mm/s observed during variable speed decrease from 60 Hz to 30 Hz, suggestive of faulty bearings or resonance issues in the shaft assembly."", ""recommended_action"": ""Schedule maintenance window to replace bearings and inspect shaft for wear patterns; monitor vibration trends closely until repair.""}"
+"From the perspective of an MLOps expert focused on detecting data drift in production systems, analyze a scenario where we are ingesting continuous telemetry logs from industrial assets like motors, pumps, compressors, and gearboxes. Each log entry contains temperature, vibration, current, and drift values, correlated with fault metadata, severity levels, textual anomaly descriptions, and prescribed corrective actions. The baseline data establishes clear distinctions between normal operations, isolated parameter anomalies, and compound faults. Design a monitoring dashboard concept that visualizes the statistical distribution of these sensor readings over time to detect early signs of distributional shift before a fault is officially diagnosed. Specifically, how would you represent the divergence between real-time sensor drift and the historical 'normal operation' baseline to trigger an alert for potential model degradation?","```json
+[
+  {
+    ""equipment_id"": ""MTR-101"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 52.3,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 15.4,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Operating within standard parameters"",
+    ""recommended_action"": ""Continue routine monitoring""
+  },
+  {
+    ""equipment_id"": ""PMP-205"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:05:00Z"",
+    ""temperature_c"": 92.1,
+    ""vibration_mm_s"": 3.5,
+    ""current_a"": 18.2,
+    ""sensor_drift_percent"": 1.2,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Excessive thermal buildup detected in housing"",
+    ""recommended_action"": ""Reduce load and inspect cooling system""
+  },
+  {
+    ""equipment_id"": ""CMP-310"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:10:00Z"",
+    ""temperature_c"": 55.0,
+    ""vibration_mm_s"": 8.7,
+    ""current_a"": 22.0,
+    ""sensor_drift_percent"": 0.8,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Abnormal mechanical oscillation detected"",
+    ""recommended_action"": ""Check bearing alignment and lubrication""
+  },
+  {
+    ""equipment_id"": ""GBX-415"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 60.5,
+    ""vibration_mm_s"": 4.0,
+    ""current_a"": 35.8,
+    ""sensor_drift_percent"": 1.0,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw exceeds rated capacity"",
+    ""recommended_action"": ""Inspect electrical windings and load demand""
+  },
+  {
+    ""equipment_id"": ""MTR-102"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:20:00Z"",
+    ""temperature_c"": 51.0,
+    ""vibration_mm_s"": 2.5,
+    ""current_a"": 16.0,
+    ""sensor_drift_percent"": 7.5,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Calibration deviation exceeds threshold"",
+    ""recommended_action"": ""Recalibrate sensor array immediately""
+  },
+  {
+    ""equipment_id"": ""PMP-206"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:25:00Z"",
+    ""temperature_c"": 88.5,
+    ""vibration_mm_s"": 9.2,
+    ""current_a"": 33.5,
+    ""sensor_drift_percent"": 6.0,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Multiple parameter failures detected simultaneously"",
+    ""recommended_action"": ""Emergency shutdown and full diagnostic review""
+  },
+  {
+    ""equipment_id"": ""CMP-311"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:30:00Z"",
+    ""temperature_c"": 48.0,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 14.5,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""System stable with no anomalies"",
+    ""recommended_action"": ""Continue routine monitoring""
+  },
+  {
+    ""equipment_id"": ""GBX-416"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:35:00Z"",
+    ""temperature_c"": 95.0,
+    ""vibration_mm_s"": 5.5,
+    ""current_a"": 25.0,
+    ""sensor_drift_percent"": 2.0,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Thermal threshold exceeded in gear assembly"",
+    ""recommended_action"": ""Reduce load and inspect cooling system""
+  },
+  {
+    ""equipment_id"": ""MTR-103"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:40:00Z"",
+    ""temperature_c"": 58.0,
+    ""vibration_mm_s"": 7.5,
+    ""current_a"": 19.0,
+    ""sensor_drift_percent"": 1.5,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""High frequency vibration signature detected"",
+    ""recommended_action"": ""Check bearing alignment and lubrication""
+  },
+  {
+    ""equipment_id"": ""PMP-207"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:45:00Z"",
+    ""temperature_c"": 62.0,
+    ""vibration_mm_s"": 3.0,
+    ""current_a"": 38.0,
+    ""sensor_drift_percent"": 0.9,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Amperage spike indicating electrical stress"",
+    ""recommended_action"": ""Inspect electrical windings and load demand""
+  },
+  {
+    ""equipment_id"": ""CMP-312"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:50:00Z"",
+    ""temperature_c"": 53.0,
+    ""vibration_mm_s"": 2.2,
+    ""current_a"": 17.0,
+    ""sensor_drift_percent"": 8.2,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Signal integrity degradation observed"",
+    ""recommended_action"": ""Recalibrate sensor array immediately""
+  },
+  {
+    ""equipment_id"": ""GBX-417"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:55:00Z"",
+    ""temperature_c"": 90.0,
+    ""vibration_mm_s"": 8.0,
+    ""current_a"": 32.0,
+    ""sensor_drift_percent"": 5.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Cascading failures across thermal and mechanical systems"",
+    ""recommended_action"": ""Emergency shutdown and full diagnostic review""
+  }
+]
+```"
+"{""equipment_id"": ""HS#4-600HP-MTR"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 94.1, ""vibration_mm_s"": 3.8, ""current_a"": 545.2, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short natural-language fault description"": ""Combined anomalies observed: vibration elevated to 3.8 mm/s indicating bearing wear, temperature rising to 94.1°C suggesting friction heat, and current slightly high at 545.2 A. Sensor drift is negligible."", ""recommended_action"": ""Immediate inspection required. Plan unscheduled shutdown for bearing replacement and alignment check to prevent catastrophic failure.""}","{""equipment_id"": ""HS#4-600HP-MTR"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 94.1, ""vibration_mm_s"": 3.8, ""current_a"": 545.2, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short natural-language fault description"": ""Combined anomalies observed: vibration elevated to 3.8 mm/s indicating bearing wear, temperature rising to 94.1°C suggesting friction heat, and current slightly high at 545.2 A. Sensor drift is negligible."", ""recommended_action"": ""Immediate inspection required. Plan unscheduled shutdown for bearing replacement and alignment check to prevent catastrophic failure.""}"
+"Generate a telemetry log entry for equipment ID MTR_042, identified as a motor. The sensors indicate a critical overheat fault with a temperature of 112.4°C, vibration at 2.1 mm/s, current draw of 18.5A, and sensor drift of 0.4%. Include a concise natural language description of the anomaly and the immediate recommended corrective action.","{""equipment_id"": ""MTR_042"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-10-27T14:32:15Z"", ""temperature_c"": 112.4, ""vibration_mm_s"": 2.1, ""current_a"": 18.5, ""sensor_drift_percent"": 0.4, ""fault_label"": ""overheat"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Temperature critically elevated well above safe operating limits while vibration and current remain within nominal ranges."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate power supply and inspect cooling fan assembly and airflow paths for blockage or failure before restart.""}"
+"An induction motor used in a conveyor system provides the following telemetry: Winding Temperature: 95°C, Vibration: 3.1 mm/s, Current (Phase A): 18.2A, Current (Phase B): 17.8A, Current (Phase C): 14.1A, Sensor Drift: 0.05%. The fault metadata classifies this as a 'Single-Parameter Anomaly' with a severity rating of 'Medium'. Analyze the current imbalance and the temperature rise to diagnose the electrical fault and suggest the appropriate corrective action for the motor windings.","```json
+{
+  ""equipment_id"": ""CONV-MOTOR-042"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 95.0,
+  ""vibration_mm_s"": 3.1,
+  ""current_a"": 18.2,
+  ""sensor_drift_percent"": 0.05,
+  ""fault_label"": ""overheat"",
+  ""severity"": ""medium"",
+  ""short natural-language fault description"": ""Winding temperature elevated to 95°C driven by a phase current imbalance, indicating electrical asymmetry and potential motor winding faults."",
+  ""recommended_action"": ""Inspect incoming supply voltage for balance, verify terminal connections, measure winding resistance phase-to-phase, and perform an insulation resistance test to reduce negative sequence heating.""
+}
+```"
+"Act as a predictive maintenance data generator for industrial mechanical systems. Create a set of 5 distinct telemetry log entries for a high-torque industrial gearbox used in heavy manufacturing. For each entry, provide: 1) A specific equipment ID, 2) Numerical sensor readings for temperature (°C), vibration (mm/s RMS), current (A), and sensor drift (%), ensuring the values are physically consistent with the fault state, 3) A structured fault metadata tag (e.g., 'Gear_Misalignment', 'Bearing_Fatigue'), 4) A severity rating on a scale of 1-5, 5) A concise natural-language description of the observed parameter anomalies resembling a field technician's note, and 6) A specific recommended corrective action. Ensure the dataset includes a mix of normal operation baselines, single-parameter deviations, and complex combined faults, maintaining rigorous internal consistency between the numerical values and the diagnosed fault category.","```json
+[
+  {
+    ""equipment_id"": ""GB-X101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 72.5,
+    ""vibration_mm_s"": 3.2,
+    ""current_a"": 98.0,
+    ""sensor_drift_percent"": 0.5,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""All parameters within standard operating baselines; no anomalies detected."",
+    ""recommended_action"": ""Continue routine monitoring; no immediate intervention required.""
+  },
+  {
+    ""equipment_id"": ""GB-X101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T09:15:00Z"",
+    ""temperature_c"": 112.0,
+    ""vibration_mm_s"": 4.1,
+    ""current_a"": 102.0,
+    ""sensor_drift_percent"": 0.8,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Operating temperature exceeds safe threshold; cooling system may be compromised."",
+    ""recommended_action"": ""Inspect lubrication levels and cooling fans; reduce load immediately.""
+  },
+  {
+    ""equipment_id"": ""GB-X101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:30:00Z"",
+    ""temperature_c"": 75.0,
+    ""vibration_mm_s"": 11.5,
+    ""current_a"": 99.5,
+    ""sensor_drift_percent"": 0.6,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Vibration RMS levels elevated indicating potential bearing wear or gear misalignment."",
+    ""recommended_action"": ""Schedule vibration analysis and check mounting bolts and shaft alignment.""
+  },
+  {
+    ""equipment_id"": ""GB-X101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T11:45:00Z"",
+    ""temperature_c"": 73.0,
+    ""vibration_mm_s"": 3.5,
+    ""current_a"": 97.0,
+    ""sensor_drift_percent"": 8.2,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Sensor calibration drift detected; physical parameters appear normal."",
+    ""recommended_action"": ""Recalibrate or replace telemetry sensors and check wiring integrity.""
+  },
+  {
+    ""equipment_id"": ""GB-X101"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T13:00:00Z"",
+    ""temperature_c"": 108.0,
+    ""vibration_mm_s"": 14.2,
+    ""current_a"": 145.0,
+    ""sensor_drift_percent"": 5.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Multiple critical failures: high heat, excessive vibration, and overcurrent detected."",
+    ""recommended_action"": ""Emergency shutdown required; initiate full mechanical inspection and motor test.""
+  }
+]
+```"
+"Evaluate the following diagnostic record for a High-Pressure Compressor: [Bearing Temp: 95°C, Casing Vibration: 7.8 mm/s, Motor Current: 110A, Sensor Drift: +0.8%]. The system is reporting a 'Combined Fault' state. Contrast these readings against a normal operating state (Temp: 70°C, Vib: 2.1 mm/s, Current: 95A) to explain the interaction between the thermal and vibrational anomalies. Provide a severity rating and a detailed corrective action plan to prevent catastrophic failure.","```json
+{
+  ""equipment_id"": ""HPC-7742-B"",
+  ""equipment_type"": ""compressor"",
+  ""timestamp"": ""2023-10-27T14:45:00Z"",
+  ""temperature_c"": 95,
+  ""vibration_mm_s"": 7.8,
+  ""current_a"": 110,
+  ""sensor_drift_percent"": 0.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Bearing temp at 95C exceeds the 70C baseline, while casing vibration at 7.8mm/s exceeds the 2.1mm/s baseline. This synergistic failure shows thermal expansion worsening mechanical imbalance and friction, which drives motor current to 110A versus the normal 95A."",
+  ""recommended_action"": ""1. Initiate immediate emergency shutdown to prevent catastrophic failure. 2. Inspect bearings for heat damage and wear. 3. Verify lubrication system pressure, flow, and viscosity. 4. Perform a laser alignment check on the drive shaft coupling. 5. Test motor insulation resistance. 6. Recalibrate sensors to correct the 0.8% drift. 7. Conduct a low-load test run before returning to full operation.""
+}
+```"
+"{""equipment_id"": ""MTR1"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T09:45:00Z"", ""temperature_c"": 65.3, ""vibration_mm_s"": 6.8, ""current_a"": 12.1, ""sensor_drift_percent"": 0.8, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Strong motor and pump shaft speed vibration caused by weak foundations and flexible pump base; visual inspection shows only center belt under tension with exterior belts loose."", ""recommended_action"": ""Check all hold down bolts, monitor belt wear, re-tension belts when suitable, and continue building trend data.""}","{""equipment_id"": ""MTR24"", ""equipment_type"": ""pump"", ""timestamp"": ""2024-03-14T10:15:00Z"", ""temperature_c"": 72.4, ""vibration_mm_s"": 9.2, ""current_a"": 14.5, ""sensor_drift_percent"": 1.1, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Elevated high frequency vibration detected with suspected bearing damage and non-synchronous vibration in motor bearings."", ""recommended_action"": ""Grease motor bearings immediately, schedule an early re-survey to monitor deterioration rate, and ensure spare bearings are available.""}"
+"Evaluate the diagnostic record for a heavy-duty industrial gearbox. Telemetry data shows: Gearbox Housing Temp: 65°C, Vibration (Peak-to-Peak): 12.8 mm/s, Input Shaft Current: 8.2A, Sensor Drift: 0.1%. The description reads: 'Sustained high-frequency vibration spikes coinciding with load transitions.' With a severity rating of 'Critical', identify the likely failure mode (e.g., gear tooth pitting or bearing race fatigue) and specify the immediate corrective action required to avoid catastrophic failure.","```json
+{
+  ""equipment_id"": ""GB-IND-7721"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2024-05-23T15:45:12Z"",
+  ""temperature_c"": 65,
+  ""vibration_mm_s"": 12.8,
+  ""current_a"": 8.2,
+  ""sensor_drift_percent"": 0.1,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Sustained high-frequency vibration spikes during load transitions indicate advanced bearing race fatigue and gear tooth pitting."",
+  ""recommended_action"": ""Execute immediate emergency shutdown and isolate the equipment. Perform an urgent borescope inspection of bearings and gear teeth, followed by necessary component replacement, to prevent catastrophic failure.""
+}
+```"
+"Generate a telemetry log entry for motor MCH_039 exhibiting signs of combined overheating and excessive vibration. Include the timestamp, sensor readings for temperature, vibration, current, and drift, along with the fault label, severity, a brief description of the anomalies, and the recommended corrective action.","{
+  ""equipment_id"": ""MCH_039"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 12.4,
+  ""current_a"": 14.2,
+  ""sensor_drift_percent"": 1.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Motor casing temperature exceeds 95°C while vibration levels surpass 10 mm/s, indicating potential bearing failure and winding stress."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate power source and dispatch maintenance team for bearing inspection and thermal imaging analysis.""
+}"
+"Analyze this telemetry sample for an Industrial Cooling Fan Motor: [Winding Temperature: 130°C, Vibration: 1.5 mm/s, Current: 120A (Nominal: 80A), Sensor Drift: +4.2%]. Notice that the sensor drift is unusually high. Determine if the high temperature and current readings are genuine electrical faults (such as winding insulation breakdown) or are skewed by the sensor drift. Assign a severity rating, describe the anomaly, and recommend whether to replace the sensor or the motor.","```json
+{
+  ""equipment_id"": ""ICF-MOT-7721"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:35:00Z"",
+  ""temperature_c"": 130,
+  ""vibration_mm_s"": 1.5,
+  ""current_a"": 120,
+  ""sensor_drift_percent"": 4.2,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Critical overcurrent (50% above nominal) and elevated winding temperature detected alongside high sensor drift. The magnitude of the anomalies confirms a genuine electrical fault, likely winding insulation breakdown, rather than a mere calibration error."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Inspect motor windings for insulation damage and prepare for motor replacement. Additionally, replace or recalibrate the skewed sensors before restart.""
+}
+```"
+"{""equipment_id"": ""MOT-UO-015"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T11:20:05Z"", ""temperature_c"": 55.2, ""vibration_mm_s"": 14.8, ""current_a"": 8.9, ""sensor_drift_percent"": 0.4, ""fault_label"": ""vibration"", ""severity"": ""critical"", ""severity"": ""critical"", ""short natural-language fault description"": ""Excessive vibration amplitude of 14.8 mm/s detected on the drive end accelerometer, consistent with severe rotor unbalance or misalignment at 45 Hz operating frequency."", ""recommended_action"": ""Shut down equipment immediately to prevent bearing catastrophic failure; perform dynamic balancing and shaft alignment check.""}","{
+  ""equipment_id"": ""MOT-UO-015"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2024-02-15T11:20:05Z"",
+  ""temperature_c"": 55.2,
+  ""vibration_mm_s"": 14.8,
+  ""current_a"": 8.9,
+  ""sensor_drift_percent"": 0.4,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Excessive vibration amplitude of 14.8 mm/s detected on the drive end accelerometer, consistent with severe rotor unbalance or misalignment at 45 Hz operating frequency."",
+  ""recommended_action"": ""Shut down equipment immediately to prevent bearing catastrophic failure; perform dynamic balancing and shaft alignment check.""
+}"
+"{""equipment_id"": ""BF6"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T13:20:00Z"", ""temperature_c"": 71.4, ""vibration_mm_s"": 8.6, ""current_a"": 15.3, ""sensor_drift_percent"": 1.1, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""High fan shaft speed vibration with elevated 1x motor shaft speed due to poorly aligned pulleys; weak base and structural flex amplifying vibration readings up to 8.6mm/s."", ""recommended_action"": ""Inspect and clean fan for cracks, secure all motor and fan base hold down bolts, and check pulley alignment for adjustments.""}","equipment_id: BF6
+equipment_type: motor
+timestamp: 2024-03-14T13:20:00Z
+temperature_c: 68.2
+vibration_mm_s: 8.6
+current_a: 14.8
+sensor_drift_percent: 0.9
+fault_label: vibration
+severity: medium
+short natural-language fault description: High fan shaft speed vibration with elevated 1x motor shaft speed due to poorly aligned pulleys; weak base and structural flex amplifying vibration readings up to 8.6mm/s.
+recommended_action: Inspect and clean fan for cracks, secure all motor and fan base hold down bolts, and check pulley alignment for adjustments."
+"{""equipment_id"": ""MTR-6704-E"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T14:15:00Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 11.2, ""current_a"": 65.5, ""sensor_drift_percent"": 2.1, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Simultaneous detection of critical overheating (82.4°C), high vibration (11.2 mm/s), and elevated current (65.5A), indicative of severe bearing failure leading to friction and overload."", ""recommended_action"": ""Execute emergency shutdown; do not restart until motor is disassembled for full bearing replacement and shaft alignment verification.""}","{""equipment_id"": ""MTR-6704-E"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T14:15:00Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 11.2, ""current_a"": 65.5, ""sensor_drift_percent"": 2.1, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short natural-language fault description"": ""Simultaneous detection of critical overheating, high vibration, and elevated current indicative of severe bearing failure leading to friction and overload."", ""recommended_action"": ""Execute emergency shutdown; do not restart until motor is disassembled for full bearing replacement and shaft alignment verification.""}"
+"{""equipment_id"": ""BATHROOM_EX"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T14:45:00Z"", ""temperature_c"": 61.8, ""vibration_mm_s"": 4.8, ""current_a"": 11.5, ""sensor_drift_percent"": 0.4, ""fault_label"": ""vibration"", ""severity"": ""low"", ""short natural-language fault description"": ""Imbalance detected in exhaust fan with high vibration observed at run speed, requiring attention before escalation."", ""recommended_action"": ""Continue to monitor for changes in vibration levels and schedule maintenance if readings increase.""}","{
+  ""equipment_id"": ""BATHROOM_EX"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2024-03-14T14:45:00Z"",
+  ""temperature_c"": 61.8,
+  ""vibration_mm_s"": 4.8,
+  ""current_a"": 11.5,
+  ""sensor_drift_percent"": 0.4,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""low"",
+  ""short natural-language fault description"": ""Imbalance detected in exhaust fan with high vibration observed at run speed, requiring attention before escalation."",
+  ""recommended_action"": ""Continue to monitor for changes in vibration levels and schedule maintenance if readings increase.""
+}"
+"{""equipment_id"": ""MOT-UO-056"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T09:55:10Z"", ""temperature_c"": 44.1, ""vibration_mm_s"": 2.4, ""current_a"": 8.5, ""sensor_drift_percent"": 0.2, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""Telemetry indicates stable operation with normal temperature, low vibration, and rated current draw for a healthy motor running at variable speed increasing from 15 Hz to 45 Hz."", ""recommended_action"": ""No action needed; continue standard operational logging.""}","{""equipment_id"": ""MOT-UO-057"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T10:12:45Z"", ""temperature_c"": 92.5, ""vibration_mm_s"": 2.1, ""current_a"": 8.2, ""sensor_drift_percent"": 0.3, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Motor surface temperature critically elevated while vibration and current remain within nominal ranges, indicating potential cooling failure or excessive ambient heat during variable speed operation."", ""recommended_action"": ""Immediately reduce load and inspect cooling fans and air intake vents for blockages.""}"
+"I have a large-scale industrial telemetry dataset covering motors, pumps, and compressors. Each record contains numerical sensor data and a natural-language description of anomalies. I want to perform an exploratory data analysis to identify which sensors are the strongest predictors of fault severity. Suggest a visualization strategy to compare the feature importance of 'temperature' vs 'vibration' across different equipment types, and provide a conceptual plan for a dashboard that allows a user to drill down from a high-level equipment health overview to the specific sensor drift patterns of a single failing unit.","```json
+[
+  {
+    ""equipment_id"": ""MOT-001"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 10.1,
+    ""sensor_drift_percent"": 0.05,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Operating within standard parameters with no anomalies detected."",
+    ""recommended_action"": ""Continue routine monitoring schedule.""
+  },
+  {
+    ""equipment_id"": ""PMP-002"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:05:00Z"",
+    ""temperature_c"": 98.2,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 12.4,
+    ""sensor_drift_percent"": 0.12,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Excessive thermal buildup detected in pump winding assembly."",
+    ""recommended_action"": ""Inspect cooling systems and reduce load immediately.""
+  },
+  {
+    ""equipment_id"": ""CMP-003"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T10:10:00Z"",
+    ""temperature_c"": 55.0,
+    ""vibration_mm_s"": 18.4,
+    ""current_a"": 11.8,
+    ""sensor_drift_percent"": 0.08,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""High frequency oscillation indicating bearing wear or misalignment."",
+    ""recommended_action"": ""Schedule immediate mechanical inspection and balancing.""
+  },
+  {
+    ""equipment_id"": ""GBX-004"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:15:00Z"",
+    ""temperature_c"": 62.1,
+    ""vibration_mm_s"": 3.5,
+    ""current_a"": 48.2,
+    ""sensor_drift_percent"": 0.15,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Current draw significantly above rated capacity for gearbox motor."",
+    ""recommended_action"": ""Trip circuit breaker and investigate electrical supply load.""
+  },
+  {
+    ""equipment_id"": ""MOT-005"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:20:00Z"",
+    ""temperature_c"": 41.0,
+    ""vibration_mm_s"": 1.1,
+    ""current_a"": 9.8,
+    ""sensor_drift_percent"": 7.4,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Sensor calibration deviating from baseline without physical anomaly."",
+    ""recommended_action"": ""Recalibrate temperature and vibration sensors during next maintenance window.""
+  },
+  {
+    ""equipment_id"": ""PMP-006"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:25:00Z"",
+    ""temperature_c"": 105.7,
+    ""vibration_mm_s"": 14.2,
+    ""current_a"": 22.5,
+    ""sensor_drift_percent"": 4.5,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Multiple critical thresholds exceeded simultaneously indicating systemic failure."",
+    ""recommended_action"": ""Emergency shutdown required; initiate full diagnostic overhaul.""
+  }
+]
+```"
+"Analyze the following telemetry log for a 50kW Induction Motor: [Temperature: 112°C, Vibration: 4.2 mm/s, Current: 88A, Sensor Drift: +0.2%]. The baseline operating temperature is 65°C and nominal current is 72A. Based on these values, determine the fault category, assign a severity rating (Low, Medium, High, Critical), provide a natural-language description of the parameter anomalies, and suggest a specific corrective action for the electrical engineering team.","```json
+{
+  ""equipment_id"": ""MOT-50KW-001"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 112,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 88,
+  ""sensor_drift_percent"": 0.2,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""Motor winding temperature exceeds baseline by 47°C while drawing 16A over nominal current, indicating thermal stress driven by electrical overload."",
+  ""recommended_action"": ""Immediately reduce mechanical load to bring current below 72A, inspect cooling fins and ventilation paths for blockages, and measure winding resistance to check for insulation degradation or phase imbalance.""
+}
+```"
+"{""equipment_id"": ""MOT-UO-042"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T10:45:12Z"", ""temperature_c"": 89.3, ""vibration_mm_s"": 3.5, ""current_a"": 9.1, ""sensor_drift_percent"": 0.5, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Surface temperature at the drive end has risen significantly to 89.3°C, indicating potential stator winding insulation stress or cooling failure, while vibration and current remain moderately elevated."", ""recommended_action"": ""Immediately reduce load and inspect cooling fins and air intake; schedule thermal imaging and winding resistance test.""}","{""equipment_id"": ""MOT-UO-042"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T10:45:12Z"", ""temperature_c"": 89.3, ""vibration_mm_s"": 3.5, ""current_a"": 9.1, ""sensor_drift_percent"": 0.5, ""fault_label"": ""overheat"", ""severity"": ""high"", ""short natural-language fault description"": ""Surface temperature at the drive end has risen significantly to 89.3°C, indicating potential stator winding insulation stress or cooling failure, while vibration and current remain moderately elevated."", ""recommended_action"": ""Immediately reduce load and inspect cooling fins and air intake; schedule thermal imaging and winding resistance test.""}"
+"Generate a telemetry log entry for a centrifugal pump (ID: PMP-402) recorded at 2023-11-14T09:15:00Z. The sensors indicate a combined fault scenario with elevated temperature and excessive vibration. Provide the full structured record including the severity rating, a natural-language description of the anomalies, and the recommended corrective action.","{""equipment_id"": ""PMP-402"", ""equipment_type"": ""pump"", ""timestamp"": ""2023-11-14T09:15:00Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 14.2, ""current_a"": 18.4, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short_natural_language_fault_description"": ""Bearing temperature is critically elevated at 98.5°C accompanied by severe vibration levels of 14.2 mm/s, indicating imminent bearing failure or misalignment."", ""recommended_action"": ""Immediate shutdown required. Isolate pump, lockout/tagout, and schedule emergency replacement of bearing assembly and alignment check.""}"
+"Generate a telemetry log entry for Asset MCH_049 (Induction Motor) reflecting a critical overheat fault detected at 14:35 UTC. The record must include realistic sensor values where temperature is the primary anomaly, consistent with an overheat label, along with the required severity rating, a concise natural-language description of the thermal deviation, and the standard corrective action protocol.","{""equipment_id"": ""MCH_049"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-10-27T14:35:00Z"", ""temperature_c"": 118.4, ""vibration_mm_s"": 4.2, ""current_a"": 28.5, ""sensor_drift_percent"": 0.3, ""fault_label"": ""overheat"", ""severity"": ""critical"", ""short natural-language fault description"": ""Stator winding temperature exceeded 115°C threshold while vibration and current remained within nominal operating ranges."", ""recommended_action"": ""Immediate emergency shutdown required; isolate power supply and initiate forced cooling sequence before mechanical inspection.""}"
+"{""equipment_id"": ""MTR-250LUD-01"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 68.5, ""vibration_mm_s"": 1.2, ""current_a"": 498.0, ""sensor_drift_percent"": 0.3, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""All parameters within safe operating limits. Vibration at 1.2 mm/s, temperature stable at 68.5°C, and current draw normal for load. No signs of bearing distress or electrical issues."", ""recommended_action"": ""Continue normal operation. Next scheduled inspection in 6 months.""}","{""equipment_id"": ""MTR-250LUD-01"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 68.5, ""vibration_mm_s"": 1.2, ""current_a"": 498.0, ""sensor_drift_percent"": 0.3, ""fault_label"": ""normal"", ""severity"": ""low"", ""short natural-language fault description"": ""All parameters within safe operating limits. Vibration at 1.2 mm/s, temperature stable at 68.5°C, and current draw normal for load. No signs of bearing distress or electrical issues."", ""recommended_action"": ""Continue normal operation. Next scheduled inspection in 6 months.""}"
+"Generate a structured telemetry log entry for Gearbox unit GB-402 showing a combined fault condition with high severity. The record must include realistic sensor readings for temperature, vibration, current, and drift, along with a concise natural-language description of the anomalies and the specific recommended corrective action.","{""equipment_id"": ""GB-402"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-11-14T09:42:18Z"", ""temperature_c"": 118.5, ""vibration_mm_s"": 14.2, ""current_a"": 28.4, ""sensor_drift_percent"": 8.7, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short_natural_language_fault_description"": ""Simultaneous detection of excessive thermal rise, severe mechanical vibration, elevated motor current draw, and significant sensor calibration drift indicating imminent bearing cage failure."", ""recommended_action"": ""Execute immediate controlled shutdown, isolate power supply, and dispatch maintenance team for bearing assembly replacement and sensor recalibration.""}"
+"Generate a telemetry log entry for Asset ID PMP_409, a centrifugal pump, recorded at 2023-11-14T08:45:00Z. The unit is currently exhibiting a 'vibration' fault with 'high' severity due to bearing wear. Ensure the sensor readings reflect elevated vibration levels consistent with this diagnosis while keeping other parameters within nominal ranges, and include a concise natural language description of the anomaly along with the standard corrective action.","{
+  ""equipment_id"": ""PMP_409"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-11-14T08:45:00Z"",
+  ""temperature_c"": 62.4,
+  ""vibration_mm_s"": 18.7,
+  ""current_a"": 45.2,
+  ""sensor_drift_percent"": 0.3,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""high"",
+  ""short_natural_language_fault_description"": ""Vibration levels significantly exceed baseline thresholds, indicating probable bearing degradation or misalignment in the centrifugal pump assembly."",
+  ""recommended_action"": ""Schedule immediate shutdown for bearing inspection and replacement; verify shaft alignment before restart.""
+}"
+"{""equipment_id"": ""HS#4-600HP-MTR"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 3.6, ""current_a"": 512.0, ""sensor_drift_percent"": 0.8, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Elevated vibration levels detected at 3.6 mm/s on the drive end bearing, consistent with early-stage thrust bearing defects. Temperature and current remain within normal operating ranges for a 600 HP unit."", ""recommended_action"": ""Prepare for service; schedule thrust bearing replacement within 6 months. Monitor vibration trends weekly.""}","{""equipment_id"": ""HS#4-600HP-MTR"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 82.4, ""vibration_mm_s"": 3.6, ""current_a"": 512.0, ""sensor_drift_percent"": 0.8, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Elevated vibration levels detected at 3.6 mm/s on the drive end bearing, consistent with early-stage thrust bearing defects. Temperature and current remain within normal operating ranges for a 600 HP unit."", ""recommended_action"": ""Prepare for service; schedule thrust bearing replacement within 6 months. Monitor vibration trends weekly.""}"
+"{""equipment_id"": ""MTR24"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T10:15:00Z"", ""temperature_c"": 78.5, ""vibration_mm_s"": 9.2, ""current_a"": 14.8, ""sensor_drift_percent"": 1.2, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Elevated high frequency vibration detected with strong harmonics at 88Hz, indicating early stage 3 bearing fault and non-synchronous vibration in motor bearings."", ""recommended_action"": ""Grease motor bearings immediately, schedule re-survey to monitor deterioration rate, and ensure spare bearings or replacement motor are available.""}","equipment_id: MTR24
+equipment_type: motor
+timestamp: 2024-03-14T10:15:00Z
+temperature_c: 78.5
+vibration_mm_s: 9.2
+current_a: 14.8
+sensor_drift_percent: 1.2
+fault_label: vibration
+severity: medium
+short natural-language fault description: Elevated high frequency vibration detected with strong harmonics at 88Hz, indicating early stage 3 bearing fault and non-synchronous vibration in motor bearings.
+recommended_action: Grease motor bearings immediately, schedule re-survey to monitor deterioration rate, and ensure spare bearings or replacement motor are available."
+"Given a dataset of pump telemetry logs featuring numerical columns for flow rate, pressure, and vibration, paired with a 'Severity Rating' (1-10) and a 'Fault Description' text field, how should I approach the visualization of the relationship between sensor drift and fault severity? Specifically, suggest a method to visualize the correlation between multiple sensors simultaneously for 'Critical' severity faults versus 'Low' severity faults, and describe how to implement a heatmap that highlights the most frequent parameter anomalies across different equipment types.","```json
+[
+  {
+    ""equipment_id"": ""PUMP-001"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 12.1,
+    ""sensor_drift_percent"": 0.05,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""System operating within nominal parameters."",
+    ""recommended_action"": ""Continue routine monitoring.""
+  },
+  {
+    ""equipment_id"": ""MTR-002"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:05:00Z"",
+    ""temperature_c"": 98.2,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 14.5,
+    ""sensor_drift_percent"": 0.12,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Stator temperature exceeding safe operating threshold."",
+    ""recommended_action"": ""Inspect cooling fans and ventilation.""
+  },
+  {
+    ""equipment_id"": ""CMP-003"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T10:10:00Z"",
+    ""temperature_c"": 55.0,
+    ""vibration_mm_s"": 8.7,
+    ""current_a"": 11.8,
+    ""sensor_drift_percent"": 0.08,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Excessive vibration detected in the primary housing."",
+    ""recommended_action"": ""Perform shaft alignment and check mounting bolts.""
+  },
+  {
+    ""equipment_id"": ""GBX-004"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T10:15:00Z"",
+    ""temperature_c"": 62.1,
+    ""vibration_mm_s"": 1.8,
+    ""current_a"": 48.2,
+    ""sensor_drift_percent"": 0.15,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Input current spike indicating potential mechanical jam."",
+    ""recommended_action"": ""Immediate shutdown and inspection for internal debris.""
+  },
+  {
+    ""equipment_id"": ""PUMP-005"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T10:20:00Z"",
+    ""temperature_c"": 46.3,
+    ""vibration_mm_s"": 1.4,
+    ""current_a"": 12.4,
+    ""sensor_drift_percent"": 5.2,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Sensor output deviating significantly from calibrated baseline."",
+    ""recommended_action"": ""Recalibrate pressure and temperature sensors.""
+  },
+  {
+    ""equipment_id"": ""MTR-006"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T10:25:00Z"",
+    ""temperature_c"": 112.5,
+    ""vibration_mm_s"": 9.1,
+    ""current_a"": 52.0,
+    ""sensor_drift_percent"": 2.1,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Simultaneous overheating, high vibration, and overcurrent detected."",
+    ""recommended_action"": ""Emergency stop; full system teardown and analysis required.""
+  }
+]
+```"
+"{""equipment_id"": ""MOT-UO-088"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T14:30:22Z"", ""temperature_c"": 48.0, ""vibration_mm_s"": 2.8, ""current_a"": 8.6, ""sensor_drift_percent"": 4.2, ""fault_label"": ""sensor_drift"", ""severity"": ""medium"", ""short natural-language fault description"": ""Accelerometer 1 output shows a 4.2% drift deviation from baseline calibration, likely caused by electromagnetic interference from the PWM inverter or sensor degradation, while physical parameters appear stable."", ""recommended_action"": ""Recalibrate or replace the drive-end accelerometer; verify signal conditioner settings and shield cabling against EMI.""}","{""equipment_id"": ""MOT-UO-088"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-02-15T14:30:22Z"", ""temperature_c"": 48.0, ""vibration_mm_s"": 2.8, ""current_a"": 8.6, ""sensor_drift_percent"": 4.2, ""fault_label"": ""sensor_drift"", ""severity"": ""medium"", ""short natural-language fault description"": ""Accelerometer 1 output shows a 4.2% drift deviation from baseline calibration, likely caused by electromagnetic interference from the PWM inverter or sensor degradation, while physical parameters appear stable."", ""recommended_action"": ""Recalibrate or replace the drive-end accelerometer; verify signal conditioner settings and shield cabling against EMI.""}"
+"Review the telemetry for a cryogenic vacuum pump: Temperature: -150°C, Vibration: 0.8 mm/s, Current: 5.5A, Sensor Drift: +1.2%. The system flags a 'Low-Severity' anomaly described as 'Intermittent current fluctuations with negligible vibration increase.' Given the extreme operating environment and the specific sensor drift, determine if this is a sign of incipient seal leakage or a measurement artifact, and provide a recommended maintenance schedule to verify system integrity.","```json
+{
+  ""equipment_id"": ""CRYO-VAC-PUMP-082"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": -150.0,
+  ""vibration_mm_s"": 0.8,
+  ""current_a"": 5.5,
+  ""sensor_drift_percent"": 1.2,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""low"",
+  ""short natural-language fault description"": ""Intermittent current fluctuations with minor sensor drift; potential seal leakage or measurement artifact."",
+  ""recommended_action"": ""Perform sensor recalibration to rule out measurement artifact and conduct a helium leak test to verify seal integrity; schedule follow-up inspection within 14 days.""
+}
+```"
+"Generate a telemetry log entry for Gearbox GB-402 showing a combined fault condition with elevated temperature and vibration. Include all required sensor readings, a severity rating of 'high', a brief description of the anomalies, and the recommended corrective action.","{""equipment_id"": ""GB-402"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-10-27T14:32:15Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 12.4, ""current_a"": 4.2, ""sensor_drift_percent"": 1.1, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short_natural_language_fault_description"": ""Simultaneous exceedance of thermal limits and vibration thresholds indicating potential bearing wear and lubrication failure."", ""recommended_action"": ""Immediate shutdown required. Inspect bearing assemblies and lubrication system; replace worn components before restart.""}"
+"Generate a telemetry log entry for Asset ID MCH_019 (Induction Motor) recorded at 2023-10-27T14:35:00Z. The unit is exhibiting signs of an overcurrent fault with high severity. Ensure the sensor readings (temperature, vibration, current, and drift) are realistic and internally consistent with an overcurrent diagnosis, and include a concise natural-language description of the anomaly along with the standard recommended corrective action. Output the result as a single structured JSON object containing the fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, short natural-language fault description, and recommended_action.","{
+  ""equipment_id"": ""MCH_019"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:35:00Z"",
+  ""temperature_c"": 88.4,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 145.8,
+  ""sensor_drift_percent"": 1.1,
+  ""fault_label"": ""overcurrent"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""Current draw significantly exceeds rated nominal value, causing rapid thermal rise in windings while vibration remains within acceptable operational limits."",
+  ""recommended_action"": ""Immediately isolate power supply, inspect motor windings for short circuits or ground faults, and verify load mechanical binding before resetting breaker.""
+}"
+"{""equipment_id"": ""MTR-2287-G"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T15:45:00Z"", ""temperature_c"": 58.0, ""vibration_mm_s"": 9.5, ""current_a"": 44.0, ""sensor_drift_percent"": 0.9, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Vibration levels at 9.5 mm/s indicate developing misalignment or early stage bearing wear, though temperature and current remain stable."", ""recommended_action"": ""Increase surveillance frequency to weekly; plan for alignment correction and envelope acceleration analysis in the next maintenance window.""}","{""equipment_id"": ""MTR-2287-G"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T15:45:00Z"", ""temperature_c"": 58.0, ""vibration_mm_s"": 9.5, ""current_a"": 44.0, ""sensor_drift_percent"": 0.9, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Vibration levels at 9.5 mm/s indicate developing misalignment or early stage bearing wear, though temperature and current remain stable."", ""recommended_action"": ""Increase surveillance frequency to weekly; plan for alignment correction and envelope acceleration analysis in the next maintenance window.""}"
+"Generate a single telemetry log entry for equipment ID MCH_010, identified as a motor, timestamped 2023-10-27T14:30:00Z. The unit is experiencing an overheat fault with high severity. Ensure the temperature reading reflects this anomaly while keeping vibration, current, and sensor drift within plausible ranges for this specific condition. Include a concise natural language description of the parameter deviation and a specific recommended corrective action. Output the result as a structured JSON object containing the fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, short natural-language fault description, and recommended_action.","{
+  ""equipment_id"": ""MCH_010"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:30:00Z"",
+  ""temperature_c"": 112.4,
+  ""vibration_mm_s"": 4.2,
+  ""current_a"": 18.5,
+  ""sensor_drift_percent"": 0.8,
+  ""fault_label"": ""overheat"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""Stator winding temperature exceeds safe operating limit by 22 degrees Celsius while vibration and current remain within nominal bands."",
+  ""recommended_action"": ""Immediately reduce load to 50% and inspect cooling fan assembly for blockage or failure.""
+}"
+"Generate a single telemetry record for Equipment ID MCH_023, a compressor operating on Shift 3. The unit is currently experiencing a critical combined fault involving both excessive vibration and sensor drift. Format the output as a structured text block containing the equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, a short natural-language description of the anomalies, and the recommended corrective action. Ensure all numerical values are realistic for this specific fault combination.","equipment_id: MCH_023
+equipment_type: compressor
+timestamp: 2024-05-14T14:32:18Z
+temperature_c: 89.5
+vibration_mm_s: 18.4
+current_a: 42.1
+sensor_drift_percent: 8.7
+fault_label: combined_fault
+severity: critical
+short natural-language fault description: Vibration levels have exceeded 18 mm/s indicating severe mechanical imbalance or bearing failure, concurrent with a sensor drift of 8.7% compromising data integrity; temperature is elevated but secondary to the mechanical instability.
+recommended_action: Immediate emergency shutdown required; isolate unit from power source and dispatch vibration analysis team for bearing inspection and sensor recalibration before any restart attempt."
+"Generate a single telemetry record for a centrifugal pump exhibiting a combined fault condition involving both excessive vibration and sensor drift. The output must be a valid JSON object containing the following fields: equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, a short natural-language description of the anomalies, and the recommended corrective action. Ensure the numerical values realistically reflect a 'critical' severity combined fault where vibration exceeds 12 mm/s and sensor drift is above 8%.","{
+  ""equipment_id"": ""PUMP-402-XJ"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-11-14T09:42:18Z"",
+  ""temperature_c"": 78.4,
+  ""vibration_mm_s"": 14.2,
+  ""current_a"": 18.5,
+  ""sensor_drift_percent"": 9.3,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Vibration levels critically elevated at 14.2 mm/s indicating severe mechanical imbalance or bearing failure, compounded by a 9.3% sensor drift rendering temperature readings unreliable."",
+  ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process flow, lockout/tagout energy sources, and dispatch maintenance team for bearing assembly replacement and sensor recalibration before restart.""
+}"
+"A multi-stage industrial compressor is exhibiting the following sensor readings: Discharge Temperature: 115°C, Vibration: 4.5 mm/s, Current: 22A, and a significant Sensor Drift of -2.1% on the thermal couple. The fault metadata indicates a 'Combined Parameter Anomaly' with a severity rating of 'Medium'. Determine if the temperature reading is a true thermal runaway or a result of sensor degradation, and recommend the necessary maintenance step to recalibrate or replace the instrumentation.","```json
+{
+  ""equipment_id"": ""COMP-MS-0042"",
+  ""equipment_type"": ""compressor"",
+  ""timestamp"": ""2023-10-27T14:35:00Z"",
+  ""temperature_c"": 115.0,
+  ""vibration_mm_s"": 4.5,
+  ""current_a"": 22.0,
+  ""sensor_drift_percent"": -2.1,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""medium"",
+  ""short natural-language fault description"": ""Elevated discharge temperature coincides with significant thermocouple drift and moderate vibration, indicating potential sensor degradation contributing to a false thermal alarm rather than true thermal runaway."",
+  ""recommended_action"": ""Verify temperature with an independent handheld pyrometer, recalibrate or replace the discharge thermocouple if drift persists, and inspect cooling stages and vibration dampeners if the high temperature is confirmed.""
+}
+```"
+"{""equipment_id"": ""MTR-3092-B"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-11-14T10:42:00Z"", ""temperature_c"": 55.0, ""vibration_mm_s"": 14.8, ""current_a"": 42.0, ""sensor_drift_percent"": 0.5, ""fault_label"": ""vibration"", ""severity"": ""high"", ""short natural-language fault description"": ""Severe vibration detected at 14.8 mm/s, significantly above the 0.35 IPS (approx. 8.9 mm/s) roughness threshold, suggesting potential unbalance or misalignment."", ""recommended_action"": ""Immediately schedule precision balancing and alignment check; inspect mounting bolts and foundation for looseness.""}","{""equipment_id"": ""PMP-7821-A"", ""equipment_type"": ""pump"", ""timestamp"": ""2023-11-14T11:15:00Z"", ""temperature_c"": 68.0, ""vibration_mm_s"": 12.5, ""current_a"": 28.0, ""sensor_drift_percent"": 1.2, ""fault_label"": ""vibration"", ""severity"": ""high"", ""short natural-language fault description"": ""Elevated vibration levels at 12.5 mm/s indicate potential bearing wear or cavitation, exceeding standard velocity thresholds for rough operation."", ""recommended_action"": ""Perform enveloped acceleration analysis to confirm bearing condition; check suction pressure and flow rates for cavitation signs.""}"
+"Generate a telemetry log entry for motor MCH_006 showing a critical overheat fault. Include the timestamp, temperature, vibration, current, and sensor drift values consistent with this failure mode, along with the fault label, severity, a short description of the anomaly, and the recommended corrective action.","equipment_id: MCH_006
+equipment_type: motor
+timestamp: 2023-10-27T14:32:00Z
+temperature_c: 118.5
+vibration_mm_s: 4.2
+current_a: 12.1
+sensor_drift_percent: 0.8
+fault_label: overheat
+severity: critical
+short natural-language fault description: Winding temperature exceeded 115°C threshold while vibration and current remained within nominal operating ranges.
+recommended_action: Immediate emergency shutdown required. Isolate power supply and initiate forced cooling protocol. Schedule insulation resistance testing before restart."
+"Generate a telemetry log entry for gearbox unit GB-704 showing a combined fault scenario. The unit is exhibiting simultaneous overheat and vibration anomalies with high severity. Please provide the full record including sensor readings (temperature, vibration, current, drift), the fault label, a concise natural-language description of the parameter deviations, and the recommended corrective action.","{""equipment_id"": ""GB-704"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-10-27T14:32:18Z"", ""temperature_c"": 112.4, ""vibration_mm_s"": 18.7, ""current_a"": 42.1, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""high"", ""short_natural_language_fault_description"": ""Gearbox operating temperature exceeds safe limits at 112.4°C while vibration levels reach 18.7 mm/s, indicating potential bearing failure and lubrication breakdown."", ""recommended_action"": ""Immediate shutdown required. Isolate unit GB-704, perform oil analysis for metal particulates, and inspect main shaft bearings for wear or seizure before restart.""}"
+"Generate a telemetry log entry for equipment ID 'MTR_409', a three-phase induction motor. The unit is currently experiencing an overcurrent fault with high severity. Ensure the sensor readings (temperature, vibration, current, and drift) are realistic and internally consistent with this specific fault condition, and include a concise natural language description of the anomaly along with the standard recommended corrective action.","{
+  ""equipment_id"": ""MTR_409"",
+  ""equipment_type"": ""motor"",
+  ""timestamp"": ""2023-10-27T14:32:18Z"",
+  ""temperature_c"": 68.4,
+  ""vibration_mm_s"": 3.1,
+  ""current_a"": 42.8,
+  ""sensor_drift_percent"": 0.4,
+  ""fault_label"": ""overcurrent"",
+  ""severity"": ""high"",
+  ""short_natural_language_fault_description"": ""Current draw significantly exceeds rated operational limits while temperature and vibration remain within acceptable ranges, indicating potential winding insulation breakdown or mechanical binding."",
+  ""recommended_action"": ""Immediately isolate power supply, inspect motor windings for shorts, verify load coupling alignment, and check for seized bearings before resetting.""
+}"
+"Generate a telemetry log entry for equipment ID MCH_037, a compressor, showing a critical overheat fault. Include realistic sensor readings for temperature, vibration, current, and drift that align with this fault, along with a severity rating, a short natural-language description of the anomaly, and a recommended corrective action. Format the output as a structured record with the required fields.","equipment_id: MCH_037
+equipment_type: compressor
+timestamp: 2023-10-27T14:35:00Z
+temperature_c: 118.5
+vibration_mm_s: 4.2
+current_a: 28.1
+sensor_drift_percent: 1.2
+fault_label: overheat
+severity: critical
+short natural-language fault description: Discharge temperature exceeded safe operating limits by 28°C, indicating potential cooling system failure or excessive load.
+recommended_action: Immediate shutdown required. Inspect coolant levels, verify fan operation, and check for blockages in the heat exchanger before restart."
+"As a biomedical data scientist applying rigorous risk stratification methods to non-clinical domains, I need to analyze a predictive maintenance dataset comprising industrial equipment telemetry (motors, pumps, compressors, gearboxes). The records pair sensor metrics—temperature, vibration, current, and drift—with fault metadata, severity scores, textual anomaly descriptions, and corrective actions, ensuring internal consistency between physiological-like sensor readings and diagnosed fault states. Drawing on techniques used for categorizing disease severity, outline a methodology to cluster these equipment states into distinct risk tiers based on the convergence of multi-parameter anomalies. How would you construct a visualization that effectively communicates the transition from 'normal operation' to 'critical combined fault' to stakeholders who need to prioritize interventions based on severity ratings?","```json
+[
+  {
+    ""equipment_id"": ""EQ-001-MTR"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:00:00Z"",
+    ""temperature_c"": 42.5,
+    ""vibration_mm_s"": 1.2,
+    ""current_a"": 12.1,
+    ""sensor_drift_percent"": 0.1,
+    ""fault_label"": ""normal"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Equipment operating within standard baseline parameters"",
+    ""recommended_action"": ""Risk Tier 1: Continue routine monitoring; no intervention required""
+  },
+  {
+    ""equipment_id"": ""EQ-002-PMP"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:05:00Z"",
+    ""temperature_c"": 98.2,
+    ""vibration_mm_s"": 2.4,
+    ""current_a"": 14.5,
+    ""sensor_drift_percent"": 0.2,
+    ""fault_label"": ""overheat"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Temperature exceeds safe operational threshold significantly"",
+    ""recommended_action"": ""Risk Tier 3: Inspect cooling systems and reduce load immediately""
+  },
+  {
+    ""equipment_id"": ""EQ-003-CMP"",
+    ""equipment_type"": ""compressor"",
+    ""timestamp"": ""2023-10-27T08:10:00Z"",
+    ""temperature_c"": 55.1,
+    ""vibration_mm_s"": 18.7,
+    ""current_a"": 15.2,
+    ""sensor_drift_percent"": 0.3,
+    ""fault_label"": ""vibration"",
+    ""severity"": ""medium"",
+    ""short natural-language fault description"": ""Excessive mechanical vibration detected indicating imbalance or bearing wear"",
+    ""recommended_action"": ""Risk Tier 2: Schedule vibration analysis and bearing inspection""
+  },
+  {
+    ""equipment_id"": ""EQ-004-GBX"",
+    ""equipment_type"": ""gearbox"",
+    ""timestamp"": ""2023-10-27T08:15:00Z"",
+    ""temperature_c"": 62.3,
+    ""vibration_mm_s"": 3.1,
+    ""current_a"": 52.8,
+    ""sensor_drift_percent"": 0.1,
+    ""fault_label"": ""overcurrent"",
+    ""severity"": ""high"",
+    ""short natural-language fault description"": ""Current draw exceeds rated capacity indicating potential mechanical jam or overload"",
+    ""recommended_action"": ""Risk Tier 3: Inspect gearbox for mechanical obstructions and audit electrical system""
+  },
+  {
+    ""equipment_id"": ""EQ-005-MTR"",
+    ""equipment_type"": ""motor"",
+    ""timestamp"": ""2023-10-27T08:20:00Z"",
+    ""temperature_c"": 48.9,
+    ""vibration_mm_s"": 2.1,
+    ""current_a"": 13.4,
+    ""sensor_drift_percent"": 8.4,
+    ""fault_label"": ""sensor_drift"",
+    ""severity"": ""low"",
+    ""short natural-language fault description"": ""Sensor calibration deviating from baseline accuracy despite normal operational metrics"",
+    ""recommended_action"": ""Risk Tier 1: Recalibrate sensors during next maintenance window to ensure data integrity""
+  },
+  {
+    ""equipment_id"": ""EQ-006-PMP"",
+    ""equipment_type"": ""pump"",
+    ""timestamp"": ""2023-10-27T08:25:00Z"",
+    ""temperature_c"": 115.4,
+    ""vibration_mm_s"": 22.1,
+    ""current_a"": 65.2,
+    ""sensor_drift_percent"": 12.1,
+    ""fault_label"": ""combined_fault"",
+    ""severity"": ""critical"",
+    ""short natural-language fault description"": ""Simultaneous failure of thermal, mechanical, and electrical thresholds indicating imminent breakdown"",
+    ""recommended_action"": ""Risk Tier 4: Execute emergency shutdown and dispatch rapid response team for full system overhaul""
+  }
+]
+```"
+"Generate a telemetry log entry for Compressor unit CMP_089 showing a critical combined fault with elevated temperature, vibration, and current readings, including the specific anomaly description and required immediate action.","{""equipment_id"": ""CMP_089"", ""equipment_type"": ""compressor"", ""timestamp"": ""2023-10-27T14:32:15Z"", ""temperature_c"": 118.4, ""vibration_mm_s"": 14.2, ""current_a"": 28.5, ""sensor_drift_percent"": 1.2, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Simultaneous detection of extreme thermal overload, severe mechanical vibration, and motor overcurrent indicating imminent bearing seizure or rotor imbalance."", ""recommended_action"": ""Execute immediate emergency shutdown, isolate power supply, and dispatch Level 3 maintenance team for rotor inspection and bearing replacement.""}"
+"Generate a telemetry log entry for Asset MCH_017 indicating a critical overcurrent fault detected during Shift 3. Include the timestamp, sensor readings for temperature, vibration, current, and drift, along with the fault label, severity, a concise natural-language description of the anomaly, and the recommended corrective action.","{""equipment_id"": ""MCH_017"", ""equipment_type"": ""motor"", ""timestamp"": ""2023-10-27T14:35:22Z"", ""temperature_c"": 68.4, ""vibration_mm_s"": 4.2, ""current_a"": 145.8, ""sensor_drift_percent"": 1.1, ""fault_label"": ""overcurrent"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Current draw significantly exceeds nominal operating range while temperature and vibration remain within acceptable limits."", ""recommended_action"": ""Immediately isolate power supply and inspect motor windings for short circuits or insulation failure.""}"
+"Generate a single telemetry record for Gearbox GB-402 showing a combined fault condition with high severity, formatted as a structured JSON object containing equipment_id, equipment_type, timestamp, temperature_c, vibration_mm_s, current_a, sensor_drift_percent, fault_label, severity, short natural-language fault description, and recommended_action.","{
+  ""equipment_id"": ""GB-402"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-10-27T14:32:15Z"",
+  ""temperature_c"": 98.5,
+  ""vibration_mm_s"": 18.2,
+  ""current_a"": 45.8,
+  ""sensor_drift_percent"": 12.4,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""high"",
+  ""short natural-language fault description"": ""Critical thermal elevation accompanied by excessive vibration amplitude and significant current draw, compounded by notable sensor calibration drift."",
+  ""recommended_action"": ""Immediate emergency shutdown required; isolate unit and dispatch maintenance team for bearing inspection and sensor recalibration.""
+}"
+"Generate a telemetry log entry for our amine pump (Equipment ID: PUMP-773) recorded at 2025-05-28T14:30:00Z showing a critical combined fault condition with elevated temperature, high vibration, and current spike.","{""equipment_id"": ""PUMP-773"", ""equipment_type"": ""pump"", ""timestamp"": ""2025-05-28T14:30:00Z"", ""temperature_c"": 118.5, ""vibration_mm_s"": 14.2, ""current_a"": 42.8, ""sensor_drift_percent"": 3.1, ""fault_label"": ""combined_fault"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Simultaneous detection of severe overheating, excessive vibration levels, and motor overcurrent indicating imminent bearing seizure and winding failure."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate pump from process flow, lockout/tagout power source, and dispatch Tier 5 rapid response team for full teardown inspection and bearing/motor replacement.""}"
+"{""equipment_id"": ""MTR-250LUD-01"", ""equipment_type"": ""motor"", ""timestamp"": ""2006-04-15T14:30:00Z"", ""temperature_c"": 108.7, ""vibration_mm_s"": 1.4, ""current_a"": 505.0, ""sensor_drift_percent"": 0.5, ""fault_label"": ""overheat"", ""severity"": ""critical"", ""short natural-language fault description"": ""Critical overheating detected with temperature reaching 108.7°C, significantly above the safe threshold for a 600 HP motor. Vibration and current are stable, ruling out mechanical or electrical overload as primary causes."", ""recommended_action"": ""Shut down immediately. Investigate cooling system blockage or lubrication failure before restarting.""}","equipment_id: MTR-250LUD-01
+equipment_type: motor
+timestamp: 2006-04-15T14:30:00Z
+temperature_c: 108.7
+vibration_mm_s: 1.4
+current_a: 505.0
+sensor_drift_percent: 0.5
+fault_label: overheat
+severity: critical
+short natural-language fault description: Critical overheating detected with temperature reaching 108.7°C, significantly above the safe threshold for a 600 HP motor. Vibration and current are stable, ruling out mechanical or electrical overload as primary causes.
+recommended_action: Shut down immediately. Investigate cooling system blockage or lubrication failure before restarting."
+"Generate a telemetry log entry for Gearbox GB-204 recorded at 2023-11-14T08:45:00Z showing a combined fault condition. Include temperature, vibration, current, and sensor drift values that realistically reflect simultaneous overheating and excessive vibration. Set severity to 'critical', provide a concise natural-language description of the parameter anomalies, and specify the immediate recommended corrective action.","{
+  ""equipment_id"": ""GB-204"",
+  ""equipment_type"": ""gearbox"",
+  ""timestamp"": ""2023-11-14T08:45:00Z"",
+  ""temperature_c"": 118.4,
+  ""vibration_mm_s"": 24.6,
+  ""current_a"": 14.2,
+  ""sensor_drift_percent"": 3.8,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short_natural_language_fault_description"": ""Simultaneous critical thermal excursion and severe mechanical vibration detected; operating temperature exceeds 115°C while vibration amplitude surpasses 20 mm/s, indicating imminent bearing failure or gear tooth fracture."",
+  ""recommended_action"": ""Execute immediate emergency shutdown, isolate power supply, and dispatch maintenance team for full disassembly inspection and bearing replacement.""
+}"
+"{""equipment_id"": ""MTR2"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T09:30:00Z"", ""temperature_c"": 62.1, ""vibration_mm_s"": 4.2, ""current_a"": 11.8, ""sensor_drift_percent"": 0.5, ""fault_label"": ""vibration"", ""severity"": ""low"", ""short natural-language fault description"": ""Early stage 3 bearing fault identified as minor anomaly in acceleration readings with no immediate operational impact."", ""recommended_action"": ""Monitor equipment over the long term for any changes in vibration patterns or acceleration readings.""}","{""equipment_id"": ""MTR2"", ""equipment_type"": ""pump"", ""timestamp"": ""2024-03-14T09:30:00Z"", ""temperature_c"": 58.4, ""vibration_mm_s"": 4.2, ""current_a"": 10.5, ""sensor_drift_percent"": 0.3, ""fault_label"": ""vibration"", ""severity"": ""low"", ""short natural-language fault description"": ""Early stage 3 bearing fault detected via elevated acceleration readings on Pump Set 4."", ""recommended_action"": ""Monitor long-term for changes in vibration trends and schedule re-survey if acceleration levels increase.""}"
+"You are given a dataset entry for a Centrifugal Pump. The telemetry readings are as follows: Vibration is spiking at 12.5 mm/s (Normal < 2.8 mm/s), while Temperature remains stable at 40°C and Current is fluctuating between 15A and 22A. Sensor drift is recorded at -1.5%. Identify if this represents a mechanical misalignment or an electrical phase imbalance, assign a severity level, describe the anomaly pattern, and recommend the necessary maintenance intervention.","```json
+{
+  ""equipment_id"": ""PUMP-CF-104"",
+  ""equipment_type"": ""pump"",
+  ""timestamp"": ""2023-10-27T14:35:00Z"",
+  ""temperature_c"": 40.0,
+  ""vibration_mm_s"": 12.5,
+  ""current_a"": 18.5,
+  ""sensor_drift_percent"": -1.5,
+  ""fault_label"": ""vibration"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Severe vibration spike with stable temperature indicates mechanical misalignment rather than electrical phase imbalance."",
+  ""recommended_action"": ""Shutdown immediately. Perform precision laser alignment, and inspect coupling elements, foundation bolts, and bearing condition.""
+}
+```"
+"Generate a standardized anomaly report entry for Gearbox GB-204 based on the following telemetry snapshot: Temperature 98.5°C, Vibration 4.2 mm/s, Current 12.1 A, Sensor Drift 0.8%. The system has flagged a critical overheat condition. Include the fault label, severity, a concise natural-language description of the parameter anomaly, and the specific recommended corrective action.","{""equipment_id"": ""GB-204"", ""equipment_type"": ""gearbox"", ""timestamp"": ""2023-10-27T14:32:00Z"", ""temperature_c"": 98.5, ""vibration_mm_s"": 4.2, ""current_a"": 12.1, ""sensor_drift_percent"": 0.8, ""fault_label"": ""overheat"", ""severity"": ""critical"", ""short_natural_language_fault_description"": ""Operating temperature significantly exceeds safe threshold while vibration and current remain within nominal ranges, indicating potential lubrication failure or bearing seizure."", ""recommended_action"": ""Immediate emergency shutdown required. Isolate unit, lock out power source, and dispatch maintenance team for thermal imaging inspection and oil sample analysis before restart.""}"
+"Examine the sensor readings from a compressed air system's reciprocating compressor: the discharge temperature is 110°C (exceeding the 95°C limit), vibration levels are elevated at 5.5 mm/s with strong harmonics at 1x and 2x frequency, and the motor current is consistently 10% above the nameplate rating. Additionally, the pressure transducer shows a negative drift of -0.5 bar. Synthesize these indicators into a clear diagnostic report that pinpoints the specific valve or ring failure mode, rates the severity of the impending mechanical seizure, and details the necessary shutdown and repair procedures to ensure system reliability.","```json
+{
+  ""equipment_id"": ""COMP-REC-042"",
+  ""equipment_type"": ""compressor"",
+  ""timestamp"": ""2023-10-27T14:35:00Z"",
+  ""temperature_c"": 110.0,
+  ""vibration_mm_s"": 5.5,
+  ""current_a"": 110.0,
+  ""sensor_drift_percent"": 5.0,
+  ""fault_label"": ""combined_fault"",
+  ""severity"": ""critical"",
+  ""short natural-language fault description"": ""Simultaneous high discharge temperature exceeding 95C, elevated vibration with 1x and 2x harmonics, motor current 10% over nameplate, and pressure transducer drift indicate piston ring failure and valve leakage risking mechanical seizure."",
+  ""recommended_action"": ""Execute immediate emergency shutdown. Isolate air supply, lockout/tagout motor. Disassemble cylinder head to inspect discharge valves and piston rings. Recalibrate or replace pressure transducer. Verify alignment and lubrication before restart.""
+}
+```"
+"{""equipment_id"": ""MTR6"", ""equipment_type"": ""motor"", ""timestamp"": ""2024-03-14T11:00:00Z"", ""temperature_c"": 69.5, ""vibration_mm_s"": 7.6, ""current_a"": 13.9, ""sensor_drift_percent"": 0.9, ""fault_label"": ""vibration"", ""severity"": ""medium"", ""short natural-language fault description"": ""Mechanical looseness confirmed due to missing hold down bolts on pump body and volute, leading to elevated vibration levels."", ""recommended_action"": ""Install replacement hold down fasteners and perform torque checks on all existing hold down fasteners.""}","equipment_id: MTR6
+equipment_type: motor
+timestamp: 2024-03-14T11:00:00Z
+temperature_c: 69.5
+vibration_mm_s: 7.6
+current_a: 13.9
+sensor_drift_percent: 0.9
+fault_label: vibration
+severity: medium
+short natural-language fault description: Mechanical looseness confirmed due to missing hold down bolts on pump body and volute, leading to elevated vibration levels.
+recommended_action: Install replacement hold down fasteners and perform torque checks on all existing hold down fasteners."
